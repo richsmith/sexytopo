@@ -9,8 +9,8 @@ import org.apache.commons.io.FilenameUtils;
 import org.hwyl.sexytopo.R;
 import org.hwyl.sexytopo.control.io.IoUtils;
 import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SexyTopoVersion;
+import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurvexTherionFormat;
 import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurvexTherionImporter;
-import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurveyFormat;
 import org.hwyl.sexytopo.control.io.translation.ImportCallback;
 import org.hwyl.sexytopo.control.io.translation.ImportChooser;
 import org.hwyl.sexytopo.control.io.translation.Importer;
@@ -125,18 +125,18 @@ public class SurvexImporter extends Importer {
 
         // Parse passage data first to extract station comments
         Map<String, String> passageComments =
-                SurvexTherionImporter.parsePassageData(text, SurveyFormat.SURVEX);
+                SurvexTherionImporter.parsePassageData(text, SurvexFormat.getInstance());
 
         // Parse centreline data from the normal data block only.
         // This avoids trying to parse passage rows (e.g. "1 - - - - comment") as shots.
-        String centrelineText = extractNormalDataBlock(text, SurveyFormat.SURVEX);
+        String centrelineText = extractNormalDataBlock(text, SurvexFormat.getInstance());
         SurvexTherionImporter.parseCentreline(centrelineText, survey, useLegComments);
 
         // Merge passage comments with station comments
         SurvexTherionImporter.mergePassageComments(survey, passageComments);
 
         // Parse trip metadata (date, instrument, team, etc.)
-        Trip trip = SurvexTherionImporter.parseMetadata(text, SurveyFormat.SURVEX);
+        Trip trip = SurvexTherionImporter.parseMetadata(text, SurvexFormat.getInstance());
         if (trip != null) {
             survey.setTrip(trip);
         }
@@ -144,12 +144,12 @@ public class SurvexImporter extends Importer {
         return survey;
     }
 
-    private static String extractNormalDataBlock(String text, SurveyFormat format) {
+    private static String extractNormalDataBlock(String text, SurvexTherionFormat format) {
         String[] lines = text.split("\n");
         List<String> normalDataLines = new ArrayList<>();
 
-        String dataCommandPrefix = format.getCommandChar() + "data ";
-        String dataNormalPrefix = format.getCommandChar() + "data normal";
+        String dataCommandPrefix = format.getCommandPrefix() + "data ";
+        String dataNormalPrefix = format.getCommandPrefix() + "data normal";
         boolean inNormalDataBlock = false;
 
         for (String line : lines) {

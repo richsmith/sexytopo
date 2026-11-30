@@ -8,10 +8,11 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import org.hwyl.sexytopo.control.io.basic.ExportFrameFactory;
+import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurvexTherionFormat;
 import org.hwyl.sexytopo.control.io.thirdparty.therion.Th2Exporter;
-import org.hwyl.sexytopo.control.io.thirdparty.therion.ThExporter;
 import org.hwyl.sexytopo.control.io.thirdparty.therion.ThconfigExporter;
 import org.hwyl.sexytopo.control.io.thirdparty.therion.TherionExporter;
+import org.hwyl.sexytopo.control.io.thirdparty.therion.TherionFormat;
 import org.hwyl.sexytopo.control.io.thirdparty.xvi.XviExporter;
 import org.hwyl.sexytopo.model.common.Frame;
 import org.hwyl.sexytopo.model.geometry.Coord2D;
@@ -51,7 +52,9 @@ public class TherionFixtureExporter {
         exportProjection(survey, Projection2D.PLAN, ".plan", dir, baseName, th2Files);
         exportProjection(survey, Projection2D.EXTENDED_ELEVATION, ".ee", dir, baseName, th2Files);
 
-        String th = ThExporter.getContent(null, survey, th2Files);
+        String th =
+                TherionFormat.getInstance()
+                        .getContent(survey, th2Files, SurvexTherionFormat.getVersionInfo(null));
         write(new File(dir, baseName + ".th"), th);
     }
 

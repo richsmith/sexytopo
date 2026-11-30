@@ -22,9 +22,9 @@ public class SurvexTherionImporter {
     public static final Pattern COMMENT_INSTRUCTION_REGEX = Pattern.compile("([{].*?[}])");
 
     /**
-     * Matches a copyright/licence line as produced by SurvexTherionUtil.getCopyrightLine: copyright
-     * {year} "{holder}" [;#]"{licence}", where the trailing comment-char/licence portion is
-     * optional. Group 1 is the copyright holder, group 2 is the licence (null if no licence was
+     * Matches a copyright/licence line as produced by SurvexTherionFormat.getCopyrightLine:
+     * copyright {year} "{holder}" [;#]"{licence}", where the trailing comment-char/licence portion
+     * is optional. Group 1 is the copyright holder, group 2 is the licence (null if no licence was
      * present).
      */
     private static final Pattern COPYRIGHT_LINE_REGEX =
@@ -159,9 +159,9 @@ public class SurvexTherionImporter {
      * @param format the file format being parsed (SURVEX or THERION)
      * @return Map of station name to passage comment
      */
-    public static Map<String, String> parsePassageData(String text, SurveyFormat format) {
+    public static Map<String, String> parsePassageData(String text, SurvexTherionFormat format) {
         String dataPassagePrefix = format.getDataPassagePrefix();
-        String dataCommandPrefix = format.getCommandChar() + "data ";
+        String dataCommandPrefix = format.getCommandPrefix() + "data ";
         Map<String, String> passageComments = new HashMap<>();
 
         String[] lines = text.split("\n");
@@ -247,7 +247,7 @@ public class SurvexTherionImporter {
         }
     }
 
-    public static Trip parseMetadata(String text, SurveyFormat format) {
+    public static Trip parseMetadata(String text, SurvexTherionFormat format) {
         char commentChar = format.getCommentChar();
 
         Date surveyDate = null;
@@ -326,7 +326,7 @@ public class SurvexTherionImporter {
                 continue;
             }
             // Commented exploration date placeholder
-            String commentedExploDate = commentChar + format.getCommandChar() + exploDateKeyword;
+            String commentedExploDate = commentChar + format.getCommandPrefix() + exploDateKeyword;
             if (trimmed.startsWith(commentedExploDate)) {
                 foundAnyMetadata = true;
                 continue;
@@ -440,7 +440,7 @@ public class SurvexTherionImporter {
         }
     }
 
-    static String extractQuotedValue(String line, String prefix) {
+    public static String extractQuotedValue(String line, String prefix) {
         String rest = line.substring(prefix.length()).trim();
         if (rest.startsWith("\"") && rest.endsWith("\"")) {
             return rest.substring(1, rest.length() - 1);

@@ -11,8 +11,6 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import org.hwyl.sexytopo.control.geometry.BezierFitter;
-import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurvexTherionUtil;
-import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurveyFormat;
 import org.hwyl.sexytopo.control.preferences.GeneralPreferences;
 import org.hwyl.sexytopo.control.util.TextTools;
 import org.hwyl.sexytopo.model.common.Shape;
@@ -64,7 +62,7 @@ public class Th2Exporter {
             boolean stationsInFirstScrap) {
 
         List<String> sections = new ArrayList<>();
-        sections.add(TherionExporter.getEncodingText());
+        sections.add(TherionFormat.getInstance().getEncodingText());
         sections.add(getXviBlock(survey, space, xviFilename, outerFrame));
 
         Sketch sketch = survey.getSketch(projection);
@@ -198,7 +196,7 @@ public class Th2Exporter {
                         TextTools.formatTo2dp(realWorldRef));
 
         String startLine = "scrap " + name + " -projection none -scale " + scaleParam;
-        String copyrightLine = SurvexTherionUtil.getCopyrightLine(survey, SurveyFormat.THERION);
+        String copyrightLine = TherionFormat.getInstance().getCopyrightLine(survey);
         if (!copyrightLine.isEmpty()) {
             // As in getStartScrapLines(): drop the trailing newline, since it's joined onto
             // the previous line with a single "\n" rather than the "\n\n" used elsewhere here.
@@ -361,7 +359,7 @@ public class Th2Exporter {
     private static String getStartScrapLines(
             Survey survey, String name, Projection2D projection, Shape frame) {
         String startLine = getStartScrapCommands(name, projection, frame);
-        String copyrightLine = SurvexTherionUtil.getCopyrightLine(survey, SurveyFormat.THERION);
+        String copyrightLine = TherionFormat.getInstance().getCopyrightLine(survey);
         if (copyrightLine.isEmpty()) {
             return startLine;
         }

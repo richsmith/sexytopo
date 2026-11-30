@@ -4,18 +4,21 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.hwyl.sexytopo.control.io.thirdparty.survex.SurvexFormat;
+import org.hwyl.sexytopo.control.io.thirdparty.therion.TherionFormat;
 import org.hwyl.sexytopo.model.survey.Trip;
 import org.junit.Assert;
 import org.junit.Test;
 
-public class SurveyFormatTeamTest {
+public class SurvexTherionFormatTeamTest {
 
     // === Import tests ===
 
     @Test
     public void testSurvexParseExploTeamLineReturnsFalse() {
         Map<String, List<Trip.Role>> teamMap = new LinkedHashMap<>();
-        boolean consumed = SurveyFormat.SURVEX.parseExploTeamLine("explo-team \"Alice\"", teamMap);
+        boolean consumed =
+                SurvexFormat.getInstance().parseExploTeamLine("explo-team \"Alice\"", teamMap);
         Assert.assertFalse(consumed);
         Assert.assertTrue(teamMap.isEmpty());
     }
@@ -23,7 +26,8 @@ public class SurveyFormatTeamTest {
     @Test
     public void testTherionParseExploTeamLine() {
         Map<String, List<Trip.Role>> teamMap = new LinkedHashMap<>();
-        boolean consumed = SurveyFormat.THERION.parseExploTeamLine("explo-team \"Alice\"", teamMap);
+        boolean consumed =
+                TherionFormat.getInstance().parseExploTeamLine("explo-team \"Alice\"", teamMap);
         Assert.assertTrue(consumed);
         Assert.assertTrue(teamMap.containsKey("Alice"));
         List<Trip.Role> roles = teamMap.get("Alice");
@@ -38,7 +42,7 @@ public class SurveyFormatTeamTest {
         existingRoles.add(Trip.Role.INSTRUMENTS);
         teamMap.put("Alice", existingRoles);
 
-        SurveyFormat.THERION.parseExploTeamLine("explo-team \"Alice\"", teamMap);
+        TherionFormat.getInstance().parseExploTeamLine("explo-team \"Alice\"", teamMap);
         List<Trip.Role> roles = teamMap.get("Alice");
         Assert.assertNotNull(roles);
         Assert.assertEquals(2, roles.size());
@@ -49,7 +53,8 @@ public class SurveyFormatTeamTest {
     @Test
     public void testTherionParseExploTeamLineIgnoresNonMatch() {
         Map<String, List<Trip.Role>> teamMap = new LinkedHashMap<>();
-        boolean consumed = SurveyFormat.THERION.parseExploTeamLine("team \"Alice\" notes", teamMap);
+        boolean consumed =
+                TherionFormat.getInstance().parseExploTeamLine("team \"Alice\" notes", teamMap);
         Assert.assertFalse(consumed);
         Assert.assertTrue(teamMap.isEmpty());
     }
@@ -61,7 +66,7 @@ public class SurveyFormatTeamTest {
         existingRoles.add(Trip.Role.EXPLORATION);
         teamMap.put("Alice", existingRoles);
 
-        SurveyFormat.THERION.parseExploTeamLine("explo-team \"Alice\"", teamMap);
+        TherionFormat.getInstance().parseExploTeamLine("explo-team \"Alice\"", teamMap);
         List<Trip.Role> roles = teamMap.get("Alice");
         Assert.assertNotNull(roles);
         Assert.assertEquals(1, roles.size());

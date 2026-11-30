@@ -2,9 +2,8 @@ package org.hwyl.sexytopo.control.io.thirdparty.therion;
 
 import java.util.Arrays;
 import java.util.Collections;
-import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurvexTherionUtil;
-import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurveyFormat;
 import org.hwyl.sexytopo.control.survey.SurveyUpdater;
+import org.hwyl.sexytopo.model.geometry.ExtendedElevationDirection;
 import org.hwyl.sexytopo.model.survey.Leg;
 import org.hwyl.sexytopo.model.survey.Survey;
 import org.hwyl.sexytopo.model.survey.Trip;
@@ -12,7 +11,7 @@ import org.hwyl.sexytopo.testutils.BasicTestSurveyCreator;
 import org.junit.Assert;
 import org.junit.Test;
 
-public class ThExporterTest {
+public class TherionFormatTest {
 
     final String TEST_CONTENT =
             "encoding  utf-8\n"
@@ -36,7 +35,7 @@ public class ThExporterTest {
 
     @Test
     public void testReplaceCentreline() {
-        String updated = ThExporter.replaceCentreline(TEST_CONTENT, "replacement");
+        String updated = TherionFormat.replaceCentreline(TEST_CONTENT, "replacement");
         Assert.assertTrue(updated.contains("replacement"));
         Assert.assertFalse(updated.contains("Calculated"));
     }
@@ -45,7 +44,7 @@ public class ThExporterTest {
     public void testReplaceCentrelineDoesNotMergeWithPrecedingLine() {
         // Regression test: the blank line separating the preceding content from the
         // centreline block must be preserved, not swallowed into a single merged line.
-        String updated = ThExporter.replaceCentreline(TEST_CONTENT, "centreline\nreplacement\n");
+        String updated = TherionFormat.replaceCentreline(TEST_CONTENT, "centreline\nreplacement\n");
         String[] lines = updated.split("\n");
 
         Assert.assertTrue(indexOfLine(lines, "input dafung-down-westEe.th2") >= 0);
@@ -54,7 +53,7 @@ public class ThExporterTest {
 
     @Test
     public void testReplaceCentrelinePreservesTextBeforeBlock() {
-        String updated = ThExporter.replaceCentreline(TEST_CONTENT, "centreline\nreplacement\n");
+        String updated = TherionFormat.replaceCentreline(TEST_CONTENT, "centreline\nreplacement\n");
         Assert.assertTrue(updated.contains("input dafung-down-west.th2"));
         Assert.assertTrue(updated.contains("input dafung-down-westEe.th2"));
     }
@@ -66,21 +65,21 @@ public class ThExporterTest {
         // IllegalArgumentException, aborting the export.
         String replacement =
                 "centreline\ncopyright 2026 \"Jane $1 & Co\\Ltd\" #\"CC BY 4.0\"\nendcentreline\n";
-        String updated = ThExporter.replaceCentreline(TEST_CONTENT, replacement);
+        String updated = TherionFormat.replaceCentreline(TEST_CONTENT, replacement);
 
         Assert.assertTrue(updated.contains("Jane $1 & Co\\Ltd"));
     }
 
     @Test
     public void testReplaceInputsHandlesDollarAndBackslash() {
-        String updated = ThExporter.replaceInputsText(TEST_CONTENT, "input \"a$1\\b.th2\"\n");
+        String updated = TherionFormat.replaceInputsText(TEST_CONTENT, "input \"a$1\\b.th2\"\n");
 
         Assert.assertTrue(updated.contains("a$1\\b.th2"));
     }
 
     @Test
     public void testReplaceInputs() {
-        String updated = ThExporter.replaceInputsText(TEST_CONTENT, "input replacement");
+        String updated = TherionFormat.replaceInputsText(TEST_CONTENT, "input replacement");
         Assert.assertTrue(updated.contains("input replacement"));
         Assert.assertFalse(updated.contains("dafung-down-west.th2"));
     }
@@ -91,7 +90,7 @@ public class ThExporterTest {
                 createTripWithTeam(
                         entry("Alice", Trip.Role.INSTRUMENTS, Trip.Role.EXPLORATION),
                         entry("Bob", Trip.Role.BOOK));
-        String result = ThExporter.formatTeamLines(trip);
+        String result = TherionFormat.getInstance().formatTeamLines(trip);
         Assert.assertTrue(result.contains("team \"Alice\" instruments"));
         Assert.assertFalse(result.contains("explorer"));
         Assert.assertTrue(result.contains("team \"Bob\" notes"));
@@ -102,7 +101,7 @@ public class ThExporterTest {
         Trip trip =
                 createTripWithTeam(
                         entry("Alice", Trip.Role.INSTRUMENTS), entry("Bob", Trip.Role.EXPLORATION));
-        String result = ThExporter.formatTeamLines(trip);
+        String result = TherionFormat.getInstance().formatTeamLines(trip);
         Assert.assertTrue(result.contains("team \"Alice\" instruments"));
         Assert.assertFalse(result.contains("Bob"));
     }
@@ -113,7 +112,7 @@ public class ThExporterTest {
                 createTripWithTeam(
                         entry("Alice", Trip.Role.INSTRUMENTS, Trip.Role.EXPLORATION),
                         entry("Bob", Trip.Role.BOOK));
-        String result = ThExporter.formatExploTeamLines(trip);
+        String result = TherionFormat.getInstance().formatExploTeamLines(trip);
         Assert.assertTrue(result.contains("explo-team \"Alice\""));
         Assert.assertFalse(result.contains("Bob"));
     }
@@ -121,14 +120,14 @@ public class ThExporterTest {
     @Test
     public void testExploTeamForExplorerOnlyMember() {
         Trip trip = createTripWithTeam(entry("Bob", Trip.Role.EXPLORATION));
-        String result = ThExporter.formatExploTeamLines(trip);
+        String result = TherionFormat.getInstance().formatExploTeamLines(trip);
         Assert.assertTrue(result.contains("explo-team \"Bob\""));
     }
 
     @Test
     public void testTeamLinesSkipMembersWithNoRoles() {
         Trip trip = createTripWithTeam(entry("Alice", Trip.Role.INSTRUMENTS), entryNoRoles("Bob"));
-        String result = ThExporter.formatTeamLines(trip);
+        String result = TherionFormat.getInstance().formatTeamLines(trip);
         Assert.assertTrue(result.contains("team \"Alice\" instruments"));
         Assert.assertFalse(result.contains("Bob"));
     }
@@ -136,7 +135,7 @@ public class ThExporterTest {
     @Test
     public void testTeamLinesDogRoleOutputsAssistant() {
         Trip trip = createTripWithTeam(entry("Fido", Trip.Role.DOG));
-        String result = ThExporter.formatTeamLines(trip);
+        String result = TherionFormat.getInstance().formatTeamLines(trip);
         Assert.assertTrue(result.contains("assistant"));
     }
 
@@ -149,7 +148,7 @@ public class ThExporterTest {
         Survey survey = BasicTestSurveyCreator.createEmptySurvey();
         SurveyUpdater.updateWithNewStation(survey, new Leg(5, 225, -10, true));
 
-        String centrelineData = SurvexTherionUtil.getCentrelineData(survey, SurveyFormat.THERION);
+        String centrelineData = TherionFormat.getInstance().getCentrelineData(survey);
 
         Assert.assertTrue(centrelineData.contains("2\t1\t5.000\t45.00\t10.00"));
         Assert.assertFalse(centrelineData.contains("1\t2\t5.000\t225.00\t-10.00"));
@@ -160,7 +159,7 @@ public class ThExporterTest {
         // Therion can't average repeated legs yet, so it still gets the averaged line
         Survey oneNorth = BasicTestSurveyCreator.createStraightNorthThroughRepeats();
 
-        String centrelineData = SurvexTherionUtil.getCentrelineData(oneNorth, SurveyFormat.THERION);
+        String centrelineData = TherionFormat.getInstance().getCentrelineData(oneNorth);
 
         Assert.assertTrue(centrelineData.contains("1\t2\t5.000\t0.00\t0.00"));
         long commentedRawReadingLines =
@@ -177,7 +176,7 @@ public class ThExporterTest {
         trip.setInstrument("DistoX2");
         survey.setTrip(trip);
 
-        String metadata = SurvexTherionUtil.getMetadata(survey, SurveyFormat.THERION, "", "");
+        String metadata = TherionFormat.getInstance().getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("instrument insts \"DistoX2\""));
         Assert.assertFalse(metadata.contains("#instrument insts \"\""));
@@ -190,7 +189,7 @@ public class ThExporterTest {
         trip.setInstrument("   ");
         survey.setTrip(trip);
 
-        String metadata = SurvexTherionUtil.getMetadata(survey, SurveyFormat.THERION, "", "");
+        String metadata = TherionFormat.getInstance().getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("#instrument insts \"\""));
     }
@@ -202,7 +201,7 @@ public class ThExporterTest {
         trip.setSurveyDate(new java.util.Date(0)); // 1970.01.01
         survey.setTrip(trip);
 
-        String metadata = SurvexTherionUtil.getMetadata(survey, SurveyFormat.THERION, "", "");
+        String metadata = TherionFormat.getInstance().getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("date 1970.01.01"));
         Assert.assertFalse(metadata.contains("1970-01-01"));
@@ -216,7 +215,7 @@ public class ThExporterTest {
         trip.setExplorationDateLinked(true); // default, but explicit for clarity
         survey.setTrip(trip);
 
-        String metadata = SurvexTherionUtil.getMetadata(survey, SurveyFormat.THERION, "", "");
+        String metadata = TherionFormat.getInstance().getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("explo-date 1970.01.01"));
         Assert.assertFalse(metadata.contains("#explo-date "));
@@ -230,7 +229,7 @@ public class ThExporterTest {
         trip.setExplorationDate(new java.util.Date(0)); // 1970.01.01
         survey.setTrip(trip);
 
-        String metadata = SurvexTherionUtil.getMetadata(survey, SurveyFormat.THERION, "", "");
+        String metadata = TherionFormat.getInstance().getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("explo-date 1970.01.01"));
         Assert.assertFalse(metadata.contains("#explo-date "));
@@ -244,7 +243,7 @@ public class ThExporterTest {
         trip.setExplorationDate(null);
         survey.setTrip(trip);
 
-        String metadata = SurvexTherionUtil.getMetadata(survey, SurveyFormat.THERION, "", "");
+        String metadata = TherionFormat.getInstance().getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("#explo-date "));
     }
@@ -258,14 +257,14 @@ public class ThExporterTest {
         survey.setTrip(trip);
 
         String updated =
-                ThExporter.updateOriginalContent(survey, TEST_CONTENT, Collections.emptyList());
+                TherionFormat.getInstance()
+                        .updateOriginalContent(survey, TEST_CONTENT, Collections.emptyList());
         String[] lines = updated.split("\n");
 
         int centrelineIndex = indexOfLine(lines, "centreline");
         Assert.assertTrue("centreline line not found", centrelineIndex >= 0);
 
-        String expectedCopyrightLine =
-                SurvexTherionUtil.getCopyrightLine(survey, SurveyFormat.THERION).trim();
+        String expectedCopyrightLine = TherionFormat.getInstance().getCopyrightLine(survey).trim();
         Assert.assertEquals(expectedCopyrightLine, lines[centrelineIndex + 1]);
     }
 
@@ -276,7 +275,8 @@ public class ThExporterTest {
         survey.setTrip(trip);
 
         String updated =
-                ThExporter.updateOriginalContent(survey, TEST_CONTENT, Collections.emptyList());
+                TherionFormat.getInstance()
+                        .updateOriginalContent(survey, TEST_CONTENT, Collections.emptyList());
 
         Assert.assertFalse(updated.contains("copyright"));
     }
@@ -302,5 +302,24 @@ public class ThExporterTest {
         Trip trip = new Trip();
         trip.setTeam(Arrays.asList(entries));
         return trip;
+    }
+
+    @Test
+    public void testSurveyStartingLeftGetsAnExtendLeftForTheOrigin() {
+        Survey survey = BasicTestSurveyCreator.createStraightNorth();
+        survey.getOrigin().setExtendedElevationDirection(ExtendedElevationDirection.LEFT);
+
+        String commands = TherionFormat.getInstance().getExtendCommands(survey);
+
+        Assert.assertTrue(commands, commands.startsWith("extend start 1\nextend left 1\n"));
+    }
+
+    @Test
+    public void testSurveyStartingRightNeedsOnlyTheStart() {
+        Survey survey = BasicTestSurveyCreator.createStraightNorth();
+
+        String commands = TherionFormat.getInstance().getExtendCommands(survey);
+
+        Assert.assertEquals("extend start 1\n", commands);
     }
 }

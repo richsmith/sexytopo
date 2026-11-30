@@ -7,8 +7,6 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.hwyl.sexytopo.control.io.basic.ExportFrameFactory;
-import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurvexTherionUtil;
-import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurveyFormat;
 import org.hwyl.sexytopo.model.common.Frame;
 import org.hwyl.sexytopo.model.geometry.Coord2D;
 import org.hwyl.sexytopo.model.geometry.Projection2D;
@@ -299,8 +297,7 @@ public class Th2ExporterTest {
                 Th2Exporter.getContent(
                         survey, projection, space, "filename.xvi", exportFrame, exportFrame, scale);
 
-        String expectedCopyrightLine =
-                SurvexTherionUtil.getCopyrightLine(survey, SurveyFormat.THERION).trim();
+        String expectedCopyrightLine = TherionFormat.getInstance().getCopyrightLine(survey).trim();
 
         String[] lines = th2.split("\n");
         int scrapLineCount = 0;

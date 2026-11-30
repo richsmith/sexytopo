@@ -20,7 +20,7 @@ public class ThconfigExporter {
 
         String[] lines =
                 new String[] {
-                    TherionExporter.getEncodingText(),
+                    TherionFormat.getInstance().getEncodingText(),
                     DEFAULT_LAYOUT,
                     "source \"" + name + ".th\"",
                     "export model -fmt survex -o \"" + name + "-th.3d\"",

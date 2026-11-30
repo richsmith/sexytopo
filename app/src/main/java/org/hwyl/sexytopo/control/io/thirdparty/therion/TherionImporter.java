@@ -13,7 +13,6 @@ import org.hwyl.sexytopo.control.Log;
 import org.hwyl.sexytopo.control.io.IoUtils;
 import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SexyTopoVersion;
 import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurvexTherionImporter;
-import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurveyFormat;
 import org.hwyl.sexytopo.control.io.thirdparty.xvi.XviConstants;
 import org.hwyl.sexytopo.control.io.thirdparty.xvi.XviImporter;
 import org.hwyl.sexytopo.control.io.translation.ImportCallback;
@@ -96,7 +95,7 @@ public class TherionImporter extends Importer {
         List<String> lines = Arrays.asList(contents.split("\n"));
         updateCentreline(lines, survey, useLegComments);
 
-        Trip trip = SurvexTherionImporter.parseMetadata(contents, SurveyFormat.THERION);
+        Trip trip = SurvexTherionImporter.parseMetadata(contents, TherionFormat.getInstance());
         if (trip != null) {
             survey.setTrip(trip);
         }
@@ -114,7 +113,7 @@ public class TherionImporter extends Importer {
 
         String blockText = TextTools.join("\n", block);
         Map<String, String> passageComments =
-                SurvexTherionImporter.parsePassageData(blockText, SurveyFormat.THERION);
+                SurvexTherionImporter.parsePassageData(blockText, TherionFormat.getInstance());
 
         List<String> sanitisedCentrelineData = new ArrayList<>();
         List<String> sanitisedElevationDirectionData = new ArrayList<>();

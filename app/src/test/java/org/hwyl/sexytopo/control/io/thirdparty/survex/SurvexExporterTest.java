@@ -2,8 +2,7 @@ package org.hwyl.sexytopo.control.io.thirdparty.survex;
 
 import java.util.Arrays;
 import java.util.Collections;
-import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurvexTherionUtil;
-import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurveyFormat;
+import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SexyTopoVersion;
 import org.hwyl.sexytopo.control.survey.SurveyUpdater;
 import org.hwyl.sexytopo.model.geometry.ExtendedElevationDirection;
 import org.hwyl.sexytopo.model.survey.Leg;
@@ -17,11 +16,12 @@ import org.junit.Test;
 
 public class SurvexExporterTest {
 
+    private static final String VERSION_INFO = "SexyTopo 1.16.0";
+
     @Test
     public void testBasicExport() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey oneNorth = BasicTestSurveyCreator.createStraightNorth();
-        String content = survexExporter.getContent(oneNorth);
+        String content = SurvexFormat.getInstance().getContent(oneNorth, VERSION_INFO);
         Assert.assertTrue(content.contains("1\t2\t5.000\t0.00\t0.00"));
         Assert.assertTrue(content.contains("2\t3\t5.000\t0.00\t0.00"));
         Assert.assertTrue(content.contains("3\t4\t5.000\t0.00\t0.00"));
@@ -33,11 +33,10 @@ public class SurvexExporterTest {
         // reading as they were physically taken, not as they are stored internally.
         // Internally stored: 1 -> 2, azimuth 225, inclination -10.
         // As taken: from 2 to 1, azimuth 45, inclination 10.
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createEmptySurvey();
         SurveyUpdater.updateWithNewStation(survey, new Leg(5, 225, -10, true));
 
-        String content = survexExporter.getContent(survey);
+        String content = SurvexFormat.getInstance().getContent(survey, VERSION_INFO);
 
         Assert.assertTrue(content.contains("2\t1\t5.000\t45.00\t10.00"));
         Assert.assertFalse(content.contains("1\t2\t5.000\t225.00\t-10.00"));
@@ -46,9 +45,8 @@ public class SurvexExporterTest {
     @Test
     public void testBasicExportWithPromotedLegs() {
         // Survex averages repeated legs itself, so only the raw readings are written
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey oneNorth = BasicTestSurveyCreator.createStraightNorthThroughRepeats();
-        String content = survexExporter.getContent(oneNorth);
+        String content = SurvexFormat.getInstance().getContent(oneNorth, VERSION_INFO);
 
         Assert.assertFalse(content.contains(";1\t2"));
         long matchingLines =
@@ -60,12 +58,11 @@ public class SurvexExporterTest {
 
     @Test
     public void testPromotedLegCommentGoesOnFirstRawLine() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorthThroughRepeats();
         Leg promoted = survey.getOrigin().getOnwardLegs(LegFilter.LEGS).get(0);
         promoted.setComment("Big Sandy Chamber");
 
-        String content = survexExporter.getContent(survey);
+        String content = SurvexFormat.getInstance().getContent(survey, VERSION_INFO);
         String[] matchingLines =
                 Arrays.stream(content.split("\n"))
                         .filter(line -> line.startsWith("1\t2"))
@@ -90,19 +87,18 @@ public class SurvexExporterTest {
         promoted.setComment("Big Sandy Chamber");
         survey.getOrigin().addOnwardLeg(promoted);
 
-        String content = new SurvexExporter().getContent(survey);
+        String content = SurvexFormat.getInstance().getContent(survey, VERSION_INFO);
 
         Assert.assertTrue(content.contains("Big Sandy Chamber :: cold draught"));
     }
 
     @Test
     public void testCommentsAreIncluded() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey oneNorth = BasicTestSurveyCreator.createStraightNorthThroughRepeats();
         Station latest = oneNorth.getActiveStation();
         String testComment = "Comment McComment Face";
         latest.setComment(testComment);
-        String content = survexExporter.getContent(oneNorth);
+        String content = SurvexFormat.getInstance().getContent(oneNorth, VERSION_INFO);
         Assert.assertTrue(content.contains(testComment));
     }
 
@@ -112,7 +108,7 @@ public class SurvexExporterTest {
                 createTripWithTeam(
                         entry("Alice", Trip.Role.INSTRUMENTS, Trip.Role.EXPLORATION),
                         entry("Bob", Trip.Role.BOOK));
-        String result = SurvexExporter.formatTeamLines(trip);
+        String result = SurvexFormat.getInstance().formatTeamLines(trip);
         Assert.assertTrue(result.contains("*team \"Alice\" instruments explorer"));
         Assert.assertTrue(result.contains("*team \"Bob\" notes"));
     }
@@ -122,7 +118,7 @@ public class SurvexExporterTest {
         Trip trip =
                 createTripWithTeam(
                         entry("Alice", Trip.Role.INSTRUMENTS), entry("Bob", Trip.Role.EXPLORATION));
-        String result = SurvexExporter.formatTeamLines(trip);
+        String result = SurvexFormat.getInstance().formatTeamLines(trip);
         Assert.assertTrue(result.contains("*team \"Alice\" instruments"));
         Assert.assertTrue(result.contains("*team \"Bob\" explorer"));
     }
@@ -130,7 +126,7 @@ public class SurvexExporterTest {
     @Test
     public void testTeamLinesSkipMembersWithNoRoles() {
         Trip trip = createTripWithTeam(entry("Alice", Trip.Role.INSTRUMENTS), entryNoRoles("Bob"));
-        String result = SurvexExporter.formatTeamLines(trip);
+        String result = SurvexFormat.getInstance().formatTeamLines(trip);
         Assert.assertTrue(result.contains("*team \"Alice\" instruments"));
         Assert.assertFalse(result.contains("Bob"));
     }
@@ -138,32 +134,30 @@ public class SurvexExporterTest {
     @Test
     public void testTeamLinesDogRoleOutputsAssistant() {
         Trip trip = createTripWithTeam(entry("Fido", Trip.Role.DOG));
-        String result = SurvexExporter.formatTeamLines(trip);
+        String result = SurvexFormat.getInstance().formatTeamLines(trip);
         Assert.assertTrue(result.contains("assistant"));
     }
 
     @Test
     public void testExportIncludesInstrumentWhenPresent() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         Trip trip = new Trip();
         trip.setInstrument("DistoX2");
         survey.setTrip(trip);
 
-        String content = survexExporter.getContent(survey);
+        String content = SurvexFormat.getInstance().getContent(survey, VERSION_INFO);
 
         Assert.assertTrue(content.contains("*instrument insts \"DistoX2\""));
     }
 
     @Test
     public void testExportUsesCommentedEmptyInstrumentWhenBlank() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         Trip trip = new Trip();
         trip.setInstrument("   ");
         survey.setTrip(trip);
 
-        String content = survexExporter.getContent(survey);
+        String content = SurvexFormat.getInstance().getContent(survey, VERSION_INFO);
 
         Assert.assertTrue(content.contains(";*instrument insts \"\""));
     }
@@ -175,7 +169,7 @@ public class SurvexExporterTest {
         trip.setSurveyDate(new java.util.Date(0)); // 1970-01-01
         survey.setTrip(trip);
 
-        String metadata = SurvexTherionUtil.getMetadata(survey, SurveyFormat.SURVEX, "", "");
+        String metadata = SurvexFormat.getInstance().getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("*date 1970-01-01"));
         Assert.assertFalse(metadata.contains("1970.01.01"));
@@ -189,7 +183,7 @@ public class SurvexExporterTest {
         trip.setExplorationDateLinked(true); // default, but explicit for clarity
         survey.setTrip(trip);
 
-        String metadata = SurvexTherionUtil.getMetadata(survey, SurveyFormat.SURVEX, "", "");
+        String metadata = SurvexFormat.getInstance().getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("*date explored 1970-01-01"));
         Assert.assertFalse(metadata.contains(";*date explored "));
@@ -203,7 +197,7 @@ public class SurvexExporterTest {
         trip.setExplorationDate(new java.util.Date(0)); // 1970-01-01
         survey.setTrip(trip);
 
-        String metadata = SurvexTherionUtil.getMetadata(survey, SurveyFormat.SURVEX, "", "");
+        String metadata = SurvexFormat.getInstance().getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("*date explored 1970-01-01"));
         Assert.assertFalse(metadata.contains(";*date explored "));
@@ -217,7 +211,7 @@ public class SurvexExporterTest {
         trip.setExplorationDate(null);
         survey.setTrip(trip);
 
-        String metadata = SurvexTherionUtil.getMetadata(survey, SurveyFormat.SURVEX, "", "");
+        String metadata = SurvexFormat.getInstance().getMetadata(survey);
 
         Assert.assertTrue(metadata.contains(";*date explored "));
     }
@@ -226,21 +220,19 @@ public class SurvexExporterTest {
     public void testCreationCommentThenCopyrightOrder() {
         // Regression test: the created-with comment must be the first line inside the
         // survey block, with the copyright/licence line immediately after it.
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         Trip trip = new Trip();
         trip.setCopyrightHolder("Caver Jane");
         trip.setLicence("CC BY 4.0");
         survey.setTrip(trip);
 
-        String content = survexExporter.getContent(survey);
+        String content = SurvexFormat.getInstance().getContent(survey, VERSION_INFO);
         String[] lines = content.split("\n");
 
         Assert.assertTrue(lines[0].startsWith("*begin "));
         Assert.assertTrue(lines[1].startsWith("; Created with SexyTopo"));
 
-        String expectedCopyrightLine =
-                SurvexTherionUtil.getCopyrightLine(survey, SurveyFormat.SURVEX).trim();
+        String expectedCopyrightLine = SurvexFormat.getInstance().getCopyrightLine(survey).trim();
         Assert.assertEquals(expectedCopyrightLine, lines[2]);
     }
 
@@ -248,12 +240,11 @@ public class SurvexExporterTest {
     public void testCreationCommentImmediatelyAfterBeginWhenNoCopyright() {
         // The creation comment's position must not depend on whether a copyright/licence
         // is set.
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         Trip trip = new Trip();
         survey.setTrip(trip);
 
-        String content = survexExporter.getContent(survey);
+        String content = SurvexFormat.getInstance().getContent(survey, VERSION_INFO);
         String[] lines = content.split("\n");
 
         Assert.assertTrue(lines[0].startsWith("*begin "));
@@ -262,14 +253,13 @@ public class SurvexExporterTest {
 
     @Test
     public void testBlankLineSeparatesHeaderFromMetadata() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         Trip trip = new Trip();
         trip.setCopyrightHolder("Caver Jane");
         trip.setLicence("CC BY 4.0");
         survey.setTrip(trip);
 
-        String content = survexExporter.getContent(survey);
+        String content = SurvexFormat.getInstance().getContent(survey, VERSION_INFO);
         String[] lines = content.split("\n");
 
         // lines[0] = *begin, lines[1] = creation comment, lines[2] = copyright,
@@ -280,34 +270,31 @@ public class SurvexExporterTest {
 
     @Test
     public void testNoCopyrightLineWhenTripHasNeitherCopyrightNorLicence() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         Trip trip = new Trip();
         survey.setTrip(trip);
 
-        String content = survexExporter.getContent(survey);
+        String content = SurvexFormat.getInstance().getContent(survey, VERSION_INFO);
 
         Assert.assertFalse(content.contains("*copyright"));
     }
 
     @Test
     public void testGetContentDoesNotContainExtendCommands() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
 
-        String content = survexExporter.getContent(survey);
+        String content = SurvexFormat.getInstance().getContent(survey, VERSION_INFO);
 
         Assert.assertFalse("*extend must not appear in .svx content", content.contains("*extend"));
     }
 
     @Test
     public void testGetContentDoesNotContainExtendCommandsWhenDirectionChanges() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         // Flip the active station to LEFT so there is a real direction change to emit
         survey.getActiveStation().setExtendedElevationDirection(ExtendedElevationDirection.LEFT);
 
-        String content = survexExporter.getContent(survey);
+        String content = SurvexFormat.getInstance().getContent(survey, VERSION_INFO);
 
         Assert.assertFalse(
                 "*extend must not appear in .svx content even when directions change",
@@ -316,11 +303,10 @@ public class SurvexExporterTest {
 
     @Test
     public void testGetEspecContentContainsExtendStart() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         String originName = survey.getOrigin().getName();
 
-        String espec = survexExporter.getEspecContent(survey);
+        String espec = SurvexFormat.getInstance().getEspecContent(survey);
 
         Assert.assertTrue(
                 "espec must contain '*start' for the origin station",
@@ -329,13 +315,12 @@ public class SurvexExporterTest {
 
     @Test
     public void testGetEspecContentContainsExtendLeftWhenStationSetToLeft() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         // Origin defaults to RIGHT; set the active (last) station to LEFT to trigger a change
         Station changedStation = survey.getActiveStation();
         changedStation.setExtendedElevationDirection(ExtendedElevationDirection.LEFT);
 
-        String espec = survexExporter.getEspecContent(survey);
+        String espec = SurvexFormat.getInstance().getEspecContent(survey);
 
         Assert.assertTrue(
                 "espec must contain '*eleft' for a station whose direction changed to left",
@@ -344,7 +329,6 @@ public class SurvexExporterTest {
 
     @Test
     public void testGetEspecContentContainsExtendRightWhenStationSetToRight() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         // Set stations 2 and 3 to LEFT so the direction change back to RIGHT occurs at station 4
         Station intermediate =
@@ -356,7 +340,7 @@ public class SurvexExporterTest {
         Station lastStation = survey.getActiveStation();
         lastStation.setExtendedElevationDirection(ExtendedElevationDirection.RIGHT);
 
-        String espec = survexExporter.getEspecContent(survey);
+        String espec = SurvexFormat.getInstance().getEspecContent(survey);
 
         Assert.assertTrue(
                 "espec must contain '*eright' for a station whose direction changed back to right",
@@ -365,12 +349,11 @@ public class SurvexExporterTest {
 
     @Test
     public void testGetEspecContentOmitsStationsWithUnchangedDirection() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         // Leave all stations at the default RIGHT — only the origin start command should appear
         String originName = survey.getOrigin().getName();
 
-        String espec = survexExporter.getEspecContent(survey);
+        String espec = SurvexFormat.getInstance().getEspecContent(survey);
 
         Assert.assertTrue(espec.contains("*start " + originName));
         Assert.assertFalse(
@@ -380,12 +363,11 @@ public class SurvexExporterTest {
 
     @Test
     public void testGetEspecContentCommentsOutVerticalStation() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         Station verticalStation = survey.getActiveStation();
         verticalStation.setExtendedElevationDirection(ExtendedElevationDirection.VERTICAL);
 
-        String espec = survexExporter.getEspecContent(survey);
+        String espec = SurvexFormat.getInstance().getEspecContent(survey);
 
         Assert.assertTrue(
                 "espec must comment out the vertical line rather than emitting it as a command",
@@ -397,7 +379,6 @@ public class SurvexExporterTest {
 
     @Test
     public void testGetEspecContentVerticalLineContainsBothStationNames() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         // station 3 is the immediate predecessor of station 4 (active/last) in the traversal
         Station intermediate =
@@ -406,7 +387,7 @@ public class SurvexExporterTest {
         Station toStation = survey.getActiveStation();
         toStation.setExtendedElevationDirection(ExtendedElevationDirection.VERTICAL);
 
-        String espec = survexExporter.getEspecContent(survey);
+        String espec = SurvexFormat.getInstance().getEspecContent(survey);
 
         Assert.assertTrue(
                 "commented vertical line must contain the from station name",
@@ -418,7 +399,6 @@ public class SurvexExporterTest {
 
     @Test
     public void testGetEspecContentVerticalDoesNotChangeInheritedDirection() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         // Set station 2 to LEFT, station 3 to VERTICAL, station 4 stays RIGHT (default).
         // After VERTICAL the inherited direction reverts to LEFT (station 2's direction),
@@ -430,7 +410,7 @@ public class SurvexExporterTest {
         Station station4 = survey.getActiveStation();
         // station4 remains RIGHT (default)
 
-        String espec = survexExporter.getEspecContent(survey);
+        String espec = SurvexFormat.getInstance().getEspecContent(survey);
 
         Assert.assertTrue(
                 "direction after VERTICAL must revert to pre-vertical direction,"
@@ -452,14 +432,14 @@ public class SurvexExporterTest {
     @Test
     public void testNoEspecNeededWhenAllStationsRight() {
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
-        Assert.assertFalse(SurvexExporter.hasNonDefaultDirections(survey));
+        Assert.assertFalse(SurvexFormat.getInstance().hasNonDefaultDirections(survey));
     }
 
     @Test
     public void testEspecNeededWhenStationIsLeft() {
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         survey.getActiveStation().setExtendedElevationDirection(ExtendedElevationDirection.LEFT);
-        Assert.assertTrue(SurvexExporter.hasNonDefaultDirections(survey));
+        Assert.assertTrue(SurvexFormat.getInstance().hasNonDefaultDirections(survey));
     }
 
     @Test
@@ -467,25 +447,24 @@ public class SurvexExporterTest {
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         survey.getActiveStation()
                 .setExtendedElevationDirection(ExtendedElevationDirection.VERTICAL);
-        Assert.assertTrue(SurvexExporter.hasNonDefaultDirections(survey));
+        Assert.assertTrue(SurvexFormat.getInstance().hasNonDefaultDirections(survey));
     }
 
     @Test
     public void testEspecNeededWhenOnlyOriginIsLeft() {
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         survey.getOrigin().setExtendedElevationDirection(ExtendedElevationDirection.LEFT);
-        Assert.assertTrue(SurvexExporter.hasNonDefaultDirections(survey));
+        Assert.assertTrue(SurvexFormat.getInstance().hasNonDefaultDirections(survey));
     }
 
     @Test
     public void testGetEspecContentMarksLeftOrigin() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         Station origin = survey.getOrigin();
         SurveyUpdater.setExtendedElevationDirectionOfSubtree(
                 origin, ExtendedElevationDirection.LEFT);
 
-        String espec = survexExporter.getEspecContent(survey);
+        String espec = SurvexFormat.getInstance().getEspecContent(survey);
 
         Assert.assertEquals(
                 "*start " + origin.getName() + "\n*eleft " + origin.getName() + "\n", espec);
@@ -493,13 +472,12 @@ public class SurvexExporterTest {
 
     @Test
     public void testAllLeftSurveyRoundTripsThroughEspec() {
-        SurvexExporter survexExporter = new SurvexExporter();
         Survey exported = BasicTestSurveyCreator.createStraightNorth();
         SurveyUpdater.setExtendedElevationDirectionOfSubtree(
                 exported.getOrigin(), ExtendedElevationDirection.LEFT);
 
         Survey imported = BasicTestSurveyCreator.createStraightNorth();
-        EspecParser.applyEspecText(survexExporter.getEspecContent(exported), imported);
+        EspecParser.applyEspecText(SurvexFormat.getInstance().getEspecContent(exported), imported);
 
         for (Station station : imported.getAllStations()) {
             Assert.assertEquals(
@@ -521,5 +499,15 @@ public class SurvexExporterTest {
         Trip trip = new Trip();
         trip.setTeam(Arrays.asList(entries));
         return trip;
+    }
+
+    @Test
+    public void testCreationCommentCarriesAVersionImportCanRead() {
+        Survey survey = BasicTestSurveyCreator.createStraightNorth();
+
+        String content = SurvexFormat.getInstance().getContent(survey, VERSION_INFO);
+
+        Assert.assertTrue(content.split("\n")[1].startsWith("; Created with SexyTopo 1.16.0 on "));
+        Assert.assertEquals("1.16.0", SexyTopoVersion.extractFromText(content).toString());
     }
 }

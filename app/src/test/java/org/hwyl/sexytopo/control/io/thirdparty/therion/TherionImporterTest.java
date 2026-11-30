@@ -4,10 +4,8 @@ import java.util.Arrays;
 import java.util.Calendar;
 import java.util.GregorianCalendar;
 import java.util.List;
-import org.hwyl.sexytopo.control.io.thirdparty.survex.SurvexExporter;
+import org.hwyl.sexytopo.control.io.thirdparty.survex.SurvexFormat;
 import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurvexTherionImporter;
-import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurvexTherionUtil;
-import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurveyFormat;
 import org.hwyl.sexytopo.control.preferences.InputMode;
 import org.hwyl.sexytopo.control.survey.GraphToListTranslator;
 import org.hwyl.sexytopo.control.survey.SurveyUpdater;
@@ -23,6 +21,8 @@ import org.junit.Assert;
 import org.junit.Test;
 
 public class TherionImporterTest {
+
+    private static final String VERSION_INFO = "SexyTopo 1.16.0";
 
     private static final String FAKE_POCKETTOPO_TEXT =
             "encoding  utf-8\n"
@@ -441,7 +441,9 @@ public class TherionImporterTest {
 
     @Test
     public void testAppendedStyleMetadataImport() throws Exception {
-        Trip trip = SurvexTherionImporter.parseMetadata(APPENDED_STYLE_TEXT, SurveyFormat.THERION);
+        Trip trip =
+                SurvexTherionImporter.parseMetadata(
+                        APPENDED_STYLE_TEXT, TherionFormat.getInstance());
         Assert.assertNotNull(trip);
 
         // Survey date should be 2026.01.05
@@ -470,7 +472,7 @@ public class TherionImporterTest {
     @Test
     public void testMetadataImportReadsSurveyAndExplorationDates() throws Exception {
         String therionText = "date 2026/01/05@10:30\nexplo-date 2025.12.30 - 2026.01.02\n";
-        Trip trip = SurvexTherionImporter.parseMetadata(therionText, SurveyFormat.THERION);
+        Trip trip = SurvexTherionImporter.parseMetadata(therionText, TherionFormat.getInstance());
         Assert.assertNotNull(trip);
         Assert.assertEquals(
                 new GregorianCalendar(2026, Calendar.JANUARY, 5).getTime(), trip.getSurveyDate());
@@ -481,7 +483,8 @@ public class TherionImporterTest {
 
     @Test
     public void testInlineStyleMetadataImport() throws Exception {
-        Trip trip = SurvexTherionImporter.parseMetadata(INLINE_STYLE_TEXT, SurveyFormat.THERION);
+        Trip trip =
+                SurvexTherionImporter.parseMetadata(INLINE_STYLE_TEXT, TherionFormat.getInstance());
         Assert.assertNotNull(trip);
 
         // Survey date should be present
@@ -500,7 +503,9 @@ public class TherionImporterTest {
 
     @Test
     public void testPocketTopoMetadataImport() throws Exception {
-        Trip trip = SurvexTherionImporter.parseMetadata(FAKE_POCKETTOPO_TEXT, SurveyFormat.THERION);
+        Trip trip =
+                SurvexTherionImporter.parseMetadata(
+                        FAKE_POCKETTOPO_TEXT, TherionFormat.getInstance());
         Assert.assertNotNull(trip);
 
         // Survey date: 2015.04.2
@@ -526,7 +531,7 @@ public class TherionImporterTest {
                         + "data normal from to tape compass clino\n"
                         + "1\t2\t5.0\t0.0\t0.0\n"
                         + "endcentreline\n";
-        Trip trip = SurvexTherionImporter.parseMetadata(noMetadata, SurveyFormat.THERION);
+        Trip trip = SurvexTherionImporter.parseMetadata(noMetadata, TherionFormat.getInstance());
         Assert.assertNull(trip);
     }
 
@@ -542,7 +547,7 @@ public class TherionImporterTest {
                         + "*date explored 2026.01.10\n"
                         + "*end TestSurvey\n";
 
-        Trip trip = SurvexTherionImporter.parseMetadata(survexText, SurveyFormat.SURVEX);
+        Trip trip = SurvexTherionImporter.parseMetadata(survexText, SurvexFormat.getInstance());
         Assert.assertNotNull(trip);
         Assert.assertNotNull(trip.getSurveyDate());
         Assert.assertEquals("DistoX2", trip.getInstrument());
@@ -563,7 +568,7 @@ public class TherionImporterTest {
     public void testSurvexCommentedInstrument() throws Exception {
         String survexText = "*date 2026.01.05\n" + ";*instrument insts \"\"\n";
 
-        Trip trip = SurvexTherionImporter.parseMetadata(survexText, SurveyFormat.SURVEX);
+        Trip trip = SurvexTherionImporter.parseMetadata(survexText, SurvexFormat.getInstance());
         Assert.assertNotNull(trip);
         Assert.assertNull(trip.getInstrument());
         Assert.assertFalse(trip.hasInstrument());
@@ -574,7 +579,7 @@ public class TherionImporterTest {
         String survexText =
                 "*date 2026.01.05\n" + "*copyright 2026 \"Caver Jane\" ;\"CC BY 4.0\"\n";
 
-        Trip trip = SurvexTherionImporter.parseMetadata(survexText, SurveyFormat.SURVEX);
+        Trip trip = SurvexTherionImporter.parseMetadata(survexText, SurvexFormat.getInstance());
         Assert.assertNotNull(trip);
         Assert.assertEquals("Caver Jane", trip.getCopyrightHolder());
         Assert.assertEquals("CC BY 4.0", trip.getLicence());
@@ -583,7 +588,7 @@ public class TherionImporterTest {
     @Test
     public void testTherionMetadataImportAcceptsHyphenSeparatedSurveyDate() throws Exception {
         String therionText = "date 2026-01-05\n";
-        Trip trip = SurvexTherionImporter.parseMetadata(therionText, SurveyFormat.THERION);
+        Trip trip = SurvexTherionImporter.parseMetadata(therionText, TherionFormat.getInstance());
         Assert.assertNotNull(trip);
         Assert.assertNotNull(trip.getSurveyDate());
     }
@@ -592,7 +597,7 @@ public class TherionImporterTest {
     public void testTherionCopyrightAndLicenceImport() throws Exception {
         String therionText = "date 2026.01.05\n" + "copyright 2026 \"Caver Jane\" #\"CC BY 4.0\"\n";
 
-        Trip trip = SurvexTherionImporter.parseMetadata(therionText, SurveyFormat.THERION);
+        Trip trip = SurvexTherionImporter.parseMetadata(therionText, TherionFormat.getInstance());
         Assert.assertNotNull(trip);
         Assert.assertEquals("Caver Jane", trip.getCopyrightHolder());
         Assert.assertEquals("CC BY 4.0", trip.getLicence());
@@ -602,7 +607,7 @@ public class TherionImporterTest {
     public void testCopyrightWithoutLicenceImport() throws Exception {
         String survexText = "*date 2026.01.05\n" + "*copyright 2026 \"Caver Jane\"\n";
 
-        Trip trip = SurvexTherionImporter.parseMetadata(survexText, SurveyFormat.SURVEX);
+        Trip trip = SurvexTherionImporter.parseMetadata(survexText, SurvexFormat.getInstance());
         Assert.assertNotNull(trip);
         Assert.assertEquals("Caver Jane", trip.getCopyrightHolder());
         Assert.assertFalse(trip.hasLicence());
@@ -612,7 +617,7 @@ public class TherionImporterTest {
     public void testLicenceWithoutCopyrightImport() throws Exception {
         String survexText = "*date 2026.01.05\n" + "*copyright 2026 \"\" ;\"CC BY 4.0\"\n";
 
-        Trip trip = SurvexTherionImporter.parseMetadata(survexText, SurveyFormat.SURVEX);
+        Trip trip = SurvexTherionImporter.parseMetadata(survexText, SurvexFormat.getInstance());
         Assert.assertNotNull(trip);
         Assert.assertFalse(trip.hasCopyrightHolder());
         Assert.assertEquals("CC BY 4.0", trip.getLicence());
@@ -622,7 +627,7 @@ public class TherionImporterTest {
     public void testNoCopyrightLineLeavesDefaultsImport() throws Exception {
         String survexText = "*date 2026.01.05\n" + "*instrument insts \"DistoX2\"\n";
 
-        Trip trip = SurvexTherionImporter.parseMetadata(survexText, SurveyFormat.SURVEX);
+        Trip trip = SurvexTherionImporter.parseMetadata(survexText, SurvexFormat.getInstance());
         Assert.assertNotNull(trip);
         Assert.assertFalse(trip.hasCopyrightHolder());
         Assert.assertFalse(trip.hasLicence());
@@ -636,8 +641,8 @@ public class TherionImporterTest {
         trip.setLicence("CC BY 4.0");
         survey.setTrip(trip);
 
-        String content = new SurvexExporter().getContent(survey);
-        Trip imported = SurvexTherionImporter.parseMetadata(content, SurveyFormat.SURVEX);
+        String content = SurvexFormat.getInstance().getContent(survey, VERSION_INFO);
+        Trip imported = SurvexTherionImporter.parseMetadata(content, SurvexFormat.getInstance());
 
         Assert.assertNotNull(imported);
         Assert.assertEquals("Caver Jane", imported.getCopyrightHolder());
@@ -654,10 +659,11 @@ public class TherionImporterTest {
 
         String centrelineText =
                 "centreline\n"
-                        + SurvexTherionUtil.getCopyrightLine(survey, SurveyFormat.THERION)
-                        + SurvexTherionUtil.getMetadata(survey, SurveyFormat.THERION, "", "")
+                        + TherionFormat.getInstance().getCopyrightLine(survey)
+                        + TherionFormat.getInstance().getMetadata(survey)
                         + "\nendcentreline\n";
-        Trip imported = SurvexTherionImporter.parseMetadata(centrelineText, SurveyFormat.THERION);
+        Trip imported =
+                SurvexTherionImporter.parseMetadata(centrelineText, TherionFormat.getInstance());
 
         Assert.assertNotNull(imported);
         Assert.assertEquals("Caver Jane", imported.getCopyrightHolder());
@@ -921,8 +927,7 @@ public class TherionImporterTest {
         survey.getStationByName("3")
                 .setExtendedElevationDirection(ExtendedElevationDirection.VERTICAL);
 
-        String extendCommands =
-                SurvexTherionUtil.getExtendedElevationExtensions(survey, SurveyFormat.THERION);
+        String extendCommands = TherionFormat.getInstance().getExtendCommands(survey);
         Assert.assertTrue(
                 "vertical extend should name both of the leg's stations",
                 extendCommands.contains("extend vertical 2 3"));
@@ -1015,7 +1020,7 @@ public class TherionImporterTest {
 
         String th =
                 "centreline\n"
-                        + SurvexTherionUtil.getCentrelineData(original, SurveyFormat.THERION)
+                        + TherionFormat.getInstance().getCentrelineData(original)
                         + "endcentreline\n";
         Survey reimported = new Survey();
         TherionImporter.updateCentreline(Arrays.asList(th.split("\n")), reimported, true);
@@ -1079,7 +1084,7 @@ public class TherionImporterTest {
     }
 
     private static Survey exportAndReimport(Survey original) throws Exception {
-        String data = SurvexTherionUtil.getCentrelineData(original, SurveyFormat.THERION);
+        String data = TherionFormat.getInstance().getCentrelineData(original);
         List<String> lines = Arrays.asList(("centreline\n" + data + "\nendcentreline").split("\n"));
         Survey reimported = new Survey();
         TherionImporter.updateCentreline(lines, reimported);

@@ -17,6 +17,7 @@ import org.hwyl.sexytopo.R;
 import org.hwyl.sexytopo.control.io.SurveyDirectory;
 import org.hwyl.sexytopo.control.io.SurveyFile;
 import org.hwyl.sexytopo.control.io.basic.ExportFrameFactory;
+import org.hwyl.sexytopo.control.io.thirdparty.survextherion.SurvexTherionFormat;
 import org.hwyl.sexytopo.control.io.thirdparty.xvi.XviConstants;
 import org.hwyl.sexytopo.control.io.thirdparty.xvi.XviExporter;
 import org.hwyl.sexytopo.control.io.translation.Exporter;
@@ -30,8 +31,6 @@ import org.hwyl.sexytopo.model.sketch.Sketch;
 import org.hwyl.sexytopo.model.survey.Survey;
 
 public class TherionExporter extends Exporter {
-
-    public static final char COMMENT_CHAR = '#';
 
     private String originalThFileContent = null;
     private String originalTh2PlanFileContent = null;
@@ -105,9 +104,12 @@ public class TherionExporter extends Exporter {
 
         String thContent;
         if (originalThFileContent == null) {
-            thContent = ThExporter.getContent(context, survey, th2Files);
+            String versionInfo = SurvexTherionFormat.getVersionInfo(context);
+            thContent = TherionFormat.getInstance().getContent(survey, th2Files, versionInfo);
         } else {
-            thContent = ThExporter.updateOriginalContent(survey, originalThFileContent, th2Files);
+            thContent =
+                    TherionFormat.getInstance()
+                            .updateOriginalContent(survey, originalThFileContent, th2Files);
         }
         SurveyFile th = getOutputFile(createFileType(TherionConstants.TH_EXTENSION));
         th.save(context, thContent);
@@ -323,10 +325,6 @@ public class TherionExporter extends Exporter {
         return "therion";
     }
 
-    public static String getEncodingText() {
-        return "encoding utf-8";
-    }
-
     @SuppressWarnings("UnnecessaryLocalVariable")
     public static float getScale() {
         final float PLAN_DPI = 200;
@@ -342,6 +340,9 @@ public class TherionExporter extends Exporter {
     }
 
     private String getFileAttribution(Context context) {
-        return COMMENT_CHAR + " " + TextTools.getFileAttribution(context) + "\n\n";
+        return TherionFormat.getInstance().getCommentChar()
+                + " "
+                + TextTools.getFileAttribution(context)
+                + "\n\n";
     }
 }
