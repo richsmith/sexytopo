@@ -10,6 +10,8 @@ import org.hwyl.sexytopo.model.survey.Survey;
 
 public class SurvexExporter extends Exporter {
 
+    private static final SurvexFormat SURVEX = SurvexFormat.getInstance();
+
     @Override
     public void run(Context context, Survey survey) throws IOException {
         SurveyFile.SurveyFileType svxType =
@@ -17,15 +19,13 @@ public class SurvexExporter extends Exporter {
         getOutputFile(svxType)
                 .save(
                         context,
-                        SurvexFormat.getInstance()
-                                .getContent(survey, SurvexTherionFormat.getVersionInfo(context)));
+                        SURVEX.getContent(survey, SurvexTherionFormat.getVersionInfo(context)));
 
-        if (SurvexFormat.getInstance().hasNonDefaultDirections(survey)) {
+        if (SURVEX.hasNonDefaultDirections(survey)) {
             SurveyFile.SurveyFileType especType =
                     new SurveyFile.SurveyFileType(
                             SurvexConstants.ESPEC_EXTENSION, SurvexConstants.ESPEC_MIME_TYPE);
-            getOutputFile(especType)
-                    .save(context, SurvexFormat.getInstance().getEspecContent(survey));
+            getOutputFile(especType).save(context, SURVEX.getEspecContent(survey));
         }
     }
 

@@ -22,6 +22,9 @@ import org.junit.Test;
 
 public class SurvexImporterTest {
 
+    private static final SurvexFormat SURVEX = SurvexFormat.getInstance();
+    private static final TherionFormat THERION = TherionFormat.getInstance();
+
     @Test
     public void testBasicImport() throws Exception {
         final String testContent = "1\t2\t5.0\t0.0\t0.0";
@@ -211,8 +214,7 @@ public class SurvexImporterTest {
         SurveyUpdater.update(original, new Leg(3, 270, 5).withToWall(false));
         SurveyUpdater.updateWithNewStation(original, new Leg(4, 180, -10, true));
 
-        for (SurvexTherionFormat format :
-                Arrays.asList(SurvexFormat.getInstance(), TherionFormat.getInstance())) {
+        for (SurvexTherionFormat format : Arrays.asList(SURVEX, THERION)) {
             String exported = format.getCentrelineData(original);
             // The importers strip the data header before parsing the lines
             String dataLines = exported.substring(exported.indexOf('\n') + 1);
@@ -365,7 +367,7 @@ public class SurvexImporterTest {
     @Test
     public void testSurvexPromotedLegRoundTrips() throws Exception {
         Survey original = BasicTestSurveyCreator.createStraightNorthThroughRepeats();
-        String centreline = SurvexFormat.getInstance().getCentrelineData(original);
+        String centreline = SURVEX.getCentrelineData(original);
 
         Survey reimported = new Survey();
         SurvexTherionImporter.parseCentreline(centreline, reimported, true);
@@ -393,7 +395,7 @@ public class SurvexImporterTest {
         promoted.setComment("Big Sandy Chamber");
         original.getOrigin().addOnwardLeg(promoted);
 
-        String centreline = SurvexFormat.getInstance().getCentrelineData(original);
+        String centreline = SURVEX.getCentrelineData(original);
         Survey reimported = new Survey();
         SurvexTherionImporter.parseCentreline(centreline, reimported, true);
         Leg leg = reimported.getOrigin().getOnwardLegs(LegFilter.LEGS).get(0);
@@ -423,7 +425,7 @@ public class SurvexImporterTest {
     @Test
     public void testMetadataImportReadsSurveyAndExplorationDates() throws Exception {
         String survexText = "*date 2026-01-05\n*date explored 2025/12/30 2026/01/02\n";
-        Trip trip = SurvexTherionImporter.parseMetadata(survexText, SurvexFormat.getInstance());
+        Trip trip = SurvexTherionImporter.parseMetadata(survexText, SURVEX);
         Assert.assertNotNull(trip);
         Assert.assertEquals(
                 new GregorianCalendar(2026, Calendar.JANUARY, 5).getTime(), trip.getSurveyDate());
@@ -598,7 +600,7 @@ public class SurvexImporterTest {
     @Test
     public void testSingleBackwardLegRoundTripsThroughSurvex() throws Exception {
         Survey original = createSurveyWithBackwardLeg(false);
-        String centreline = SurvexFormat.getInstance().getCentrelineData(original);
+        String centreline = SURVEX.getCentrelineData(original);
 
         Survey reimported = new Survey();
         SurvexTherionImporter.parseCentreline(centreline, reimported, true);
@@ -609,7 +611,7 @@ public class SurvexImporterTest {
     @Test
     public void testRepeatedBackwardLegRoundTripsThroughSurvex() throws Exception {
         Survey original = createSurveyWithBackwardLeg(true);
-        String centreline = SurvexFormat.getInstance().getCentrelineData(original);
+        String centreline = SURVEX.getCentrelineData(original);
 
         Survey reimported = new Survey();
         SurvexTherionImporter.parseCentreline(centreline, reimported, true);
@@ -726,7 +728,7 @@ public class SurvexImporterTest {
         SurveyUpdater.updateWithNewStation(original, new Leg(5.0f, 0.0f, 0.0f));
         SurveyUpdater.setSplayEnabled(original, disabledSplay, false);
 
-        String centreline = SurvexFormat.getInstance().getCentrelineData(original);
+        String centreline = SURVEX.getCentrelineData(original);
         Survey reimported = new Survey();
         SurvexTherionImporter.parseCentreline(centreline, reimported, /* useLegComments= */ true);
 

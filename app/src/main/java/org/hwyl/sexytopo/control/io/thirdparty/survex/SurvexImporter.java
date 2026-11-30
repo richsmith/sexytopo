@@ -20,6 +20,8 @@ import org.hwyl.sexytopo.model.survey.Trip;
 
 public class SurvexImporter extends Importer {
 
+    private static final SurvexFormat SURVEX = SurvexFormat.getInstance();
+
     @Override
     public boolean canHandleFile(DocumentFile file) {
         if (file.isDirectory()) {
@@ -124,19 +126,18 @@ public class SurvexImporter extends Importer {
                 version == null || version.isAfter(SexyTopoVersion.LEG_COMMENTS_VERSION_CUTOFF);
 
         // Parse passage data first to extract station comments
-        Map<String, String> passageComments =
-                SurvexTherionImporter.parsePassageData(text, SurvexFormat.getInstance());
+        Map<String, String> passageComments = SurvexTherionImporter.parsePassageData(text, SURVEX);
 
         // Parse centreline data from the normal data block only.
         // This avoids trying to parse passage rows (e.g. "1 - - - - comment") as shots.
-        String centrelineText = extractNormalDataBlock(text, SurvexFormat.getInstance());
+        String centrelineText = extractNormalDataBlock(text, SURVEX);
         SurvexTherionImporter.parseCentreline(centrelineText, survey, useLegComments);
 
         // Merge passage comments with station comments
         SurvexTherionImporter.mergePassageComments(survey, passageComments);
 
         // Parse trip metadata (date, instrument, team, etc.)
-        Trip trip = SurvexTherionImporter.parseMetadata(text, SurvexFormat.getInstance());
+        Trip trip = SurvexTherionImporter.parseMetadata(text, SURVEX);
         if (trip != null) {
             survey.setTrip(trip);
         }

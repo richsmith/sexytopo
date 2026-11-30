@@ -16,6 +16,9 @@ import org.junit.Test;
 
 public class SurvexTherionFormatTest {
 
+    private static final SurvexFormat SURVEX = SurvexFormat.getInstance();
+    private static final TherionFormat THERION = TherionFormat.getInstance();
+
     @Test
     public void testCopyrightLineWithoutASurveyDateOmitsTheYear() {
         // Regression test: this used to NPE, since formatYear was called unguarded here while
@@ -26,7 +29,7 @@ public class SurvexTherionFormatTest {
         trip.setSurveyDate(null);
         survey.setTrip(trip);
 
-        String line = SurvexFormat.getInstance().getCopyrightLine(survey);
+        String line = SURVEX.getCopyrightLine(survey);
 
         Assert.assertEquals("*copyright \"Caver Jane\"\n", line);
     }
@@ -35,7 +38,7 @@ public class SurvexTherionFormatTest {
     public void testSurvexLineWithBothCopyrightAndLicence() {
         Survey survey = surveyWithTrip("Caver Jane", "CC BY 4.0", 2026);
 
-        String line = SurvexFormat.getInstance().getCopyrightLine(survey);
+        String line = SURVEX.getCopyrightLine(survey);
 
         Assert.assertEquals("*copyright 2026 \"Caver Jane\" ;\"CC BY 4.0\"\n", line);
     }
@@ -44,7 +47,7 @@ public class SurvexTherionFormatTest {
     public void testTherionLineWithBothCopyrightAndLicence() {
         Survey survey = surveyWithTrip("Caver Jane", "CC BY 4.0", 2026);
 
-        String line = TherionFormat.getInstance().getCopyrightLine(survey);
+        String line = THERION.getCopyrightLine(survey);
 
         Assert.assertEquals("copyright 2026 \"Caver Jane\" #\"CC BY 4.0\"\n", line);
     }
@@ -53,7 +56,7 @@ public class SurvexTherionFormatTest {
     public void testCopyrightOnlyOmitsTrailingComment() {
         Survey survey = surveyWithTrip("Caver Jane", "", 2026);
 
-        String line = TherionFormat.getInstance().getCopyrightLine(survey);
+        String line = THERION.getCopyrightLine(survey);
 
         Assert.assertEquals("copyright 2026 \"Caver Jane\"\n", line);
     }
@@ -62,7 +65,7 @@ public class SurvexTherionFormatTest {
     public void testLicenceOnlyFillsCopyrightWithEmptyQuotes() {
         Survey survey = surveyWithTrip("", "CC BY 4.0", 2026);
 
-        String line = TherionFormat.getInstance().getCopyrightLine(survey);
+        String line = THERION.getCopyrightLine(survey);
 
         Assert.assertEquals("copyright 2026 \"\" #\"CC BY 4.0\"\n", line);
     }
@@ -71,23 +74,23 @@ public class SurvexTherionFormatTest {
     public void testNeitherCopyrightNorLicenceSetReturnsEmptyString() {
         Survey survey = surveyWithTrip("", "", 2026);
 
-        Assert.assertEquals("", SurvexFormat.getInstance().getCopyrightLine(survey));
-        Assert.assertEquals("", TherionFormat.getInstance().getCopyrightLine(survey));
+        Assert.assertEquals("", SURVEX.getCopyrightLine(survey));
+        Assert.assertEquals("", THERION.getCopyrightLine(survey));
     }
 
     @Test
     public void testNullTripReturnsEmptyString() {
         Survey survey = new Survey();
 
-        Assert.assertEquals("", SurvexFormat.getInstance().getCopyrightLine(survey));
-        Assert.assertEquals("", TherionFormat.getInstance().getCopyrightLine(survey));
+        Assert.assertEquals("", SURVEX.getCopyrightLine(survey));
+        Assert.assertEquals("", THERION.getCopyrightLine(survey));
     }
 
     @Test
     public void testYearIsTakenFromTripSurveyDate() {
         Survey survey = surveyWithTrip("Caver Jane", "", 1998);
 
-        String line = TherionFormat.getInstance().getCopyrightLine(survey);
+        String line = THERION.getCopyrightLine(survey);
 
         Assert.assertEquals("copyright 1998 \"Caver Jane\"\n", line);
     }
@@ -97,10 +100,10 @@ public class SurvexTherionFormatTest {
     @Test
     public void testAnonymousStationNameForEachFormatAndType() {
         Object[][] cases = {
-            {SurvexFormat.getInstance(), true, ".."},
-            {SurvexFormat.getInstance(), false, "."},
-            {TherionFormat.getInstance(), true, "-"},
-            {TherionFormat.getInstance(), false, "."},
+            {SURVEX, true, ".."},
+            {SURVEX, false, "."},
+            {THERION, true, "-"},
+            {THERION, false, "."},
         };
         for (Object[] c : cases) {
             SurvexTherionFormat format = (SurvexTherionFormat) c[0];
@@ -119,8 +122,8 @@ public class SurvexTherionFormatTest {
         SurveyUpdater.updateWithNewStation(survey, new Leg(4, 180, -10, true));
 
         Object[][] cases = {
-            {SurvexFormat.getInstance(), "*", ".."},
-            {TherionFormat.getInstance(), "", "-"},
+            {SURVEX, "*", ".."},
+            {THERION, "", "-"},
         };
         for (Object[] c : cases) {
             SurvexTherionFormat format = (SurvexTherionFormat) c[0];
@@ -142,8 +145,7 @@ public class SurvexTherionFormatTest {
         Survey survey = new Survey();
         survey.getOrigin().addOnwardLeg(new Leg(5, 0, 0, new Station("2"), readings));
 
-        for (SurvexTherionFormat format :
-                Arrays.asList(SurvexFormat.getInstance(), TherionFormat.getInstance())) {
+        for (SurvexTherionFormat format : Arrays.asList(SURVEX, THERION)) {
             String data = format.getCentrelineData(survey);
             String[] lines = data.split("\n");
             for (int i = 1; i < lines.length; i++) {
@@ -187,14 +189,14 @@ public class SurvexTherionFormatTest {
 
     @Test
     public void testDisabledSplayIsCommentedOutInSurvex() {
-        List<String> lines = getDataLines(surveyWithADisabledSplay(), SurvexFormat.getInstance());
+        List<String> lines = getDataLines(surveyWithADisabledSplay(), SURVEX);
 
         Assert.assertTrue(lines.contains(";1\t..\t2.500\t90.00\t10.00\tBoulder"));
     }
 
     @Test
     public void testDisabledSplayIsCommentedOutInTherion() {
-        List<String> lines = getDataLines(surveyWithADisabledSplay(), TherionFormat.getInstance());
+        List<String> lines = getDataLines(surveyWithADisabledSplay(), THERION);
 
         Assert.assertTrue(lines.contains("#1\t-\t2.500\t90.00\t10.00\tBoulder"));
     }
@@ -214,13 +216,13 @@ public class SurvexTherionFormatTest {
 
     @Test
     public void testOnlyDisabledSplaysAreCommentedOut() {
-        assertOnlyTheDisabledSplayIsCommentedOut(SurvexFormat.getInstance(), "..");
-        assertOnlyTheDisabledSplayIsCommentedOut(TherionFormat.getInstance(), "-");
+        assertOnlyTheDisabledSplayIsCommentedOut(SURVEX, "..");
+        assertOnlyTheDisabledSplayIsCommentedOut(THERION, "-");
     }
 
     @Test
     public void testDisabledSplayKeepsItsPlaceInTheData() {
-        List<String> lines = getDataLines(surveyWithADisabledSplay(), SurvexFormat.getInstance());
+        List<String> lines = getDataLines(surveyWithADisabledSplay(), SURVEX);
 
         int enabledSplay = lines.indexOf("1\t..\t1.000\t0.00\t0.00\t");
         int disabledSplay = lines.indexOf(";1\t..\t2.500\t90.00\t10.00\tBoulder");

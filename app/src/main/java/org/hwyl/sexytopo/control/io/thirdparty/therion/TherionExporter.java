@@ -32,6 +32,8 @@ import org.hwyl.sexytopo.model.survey.Survey;
 
 public class TherionExporter extends Exporter {
 
+    private static final TherionFormat THERION = TherionFormat.getInstance();
+
     private String originalThFileContent = null;
     private String originalTh2PlanFileContent = null;
     private String originalTh2EeFileContent = null;
@@ -105,11 +107,9 @@ public class TherionExporter extends Exporter {
         String thContent;
         if (originalThFileContent == null) {
             String versionInfo = SurvexTherionFormat.getVersionInfo(context);
-            thContent = TherionFormat.getInstance().getContent(survey, th2Files, versionInfo);
+            thContent = THERION.getContent(survey, th2Files, versionInfo);
         } else {
-            thContent =
-                    TherionFormat.getInstance()
-                            .updateOriginalContent(survey, originalThFileContent, th2Files);
+            thContent = THERION.updateOriginalContent(survey, originalThFileContent, th2Files);
         }
         SurveyFile th = getOutputFile(createFileType(TherionConstants.TH_EXTENSION));
         th.save(context, thContent);
@@ -340,9 +340,6 @@ public class TherionExporter extends Exporter {
     }
 
     private String getFileAttribution(Context context) {
-        return TherionFormat.getInstance().getCommentChar()
-                + " "
-                + TextTools.getFileAttribution(context)
-                + "\n\n";
+        return THERION.getCommentChar() + " " + TextTools.getFileAttribution(context) + "\n\n";
     }
 }

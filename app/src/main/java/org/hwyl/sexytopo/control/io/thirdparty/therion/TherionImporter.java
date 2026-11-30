@@ -27,6 +27,8 @@ import org.hwyl.sexytopo.model.survey.Trip;
 
 public class TherionImporter extends Importer {
 
+    private static final TherionFormat THERION = TherionFormat.getInstance();
+
     @Override
     public boolean canHandleFile(DocumentFile file) {
         return file.isDirectory() && !findFiles(file, TherionConstants.TH_EXTENSION).isEmpty();
@@ -95,7 +97,7 @@ public class TherionImporter extends Importer {
         List<String> lines = Arrays.asList(contents.split("\n"));
         updateCentreline(lines, survey, useLegComments);
 
-        Trip trip = SurvexTherionImporter.parseMetadata(contents, TherionFormat.getInstance());
+        Trip trip = SurvexTherionImporter.parseMetadata(contents, THERION);
         if (trip != null) {
             survey.setTrip(trip);
         }
@@ -113,7 +115,7 @@ public class TherionImporter extends Importer {
 
         String blockText = TextTools.join("\n", block);
         Map<String, String> passageComments =
-                SurvexTherionImporter.parsePassageData(blockText, TherionFormat.getInstance());
+                SurvexTherionImporter.parsePassageData(blockText, THERION);
 
         List<String> sanitisedCentrelineData = new ArrayList<>();
         List<String> sanitisedElevationDirectionData = new ArrayList<>();

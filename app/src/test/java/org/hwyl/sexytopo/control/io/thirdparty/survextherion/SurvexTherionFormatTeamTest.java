@@ -12,13 +12,15 @@ import org.junit.Test;
 
 public class SurvexTherionFormatTeamTest {
 
+    private static final SurvexFormat SURVEX = SurvexFormat.getInstance();
+    private static final TherionFormat THERION = TherionFormat.getInstance();
+
     // === Import tests ===
 
     @Test
     public void testSurvexParseExploTeamLineReturnsFalse() {
         Map<String, List<Trip.Role>> teamMap = new LinkedHashMap<>();
-        boolean consumed =
-                SurvexFormat.getInstance().parseExploTeamLine("explo-team \"Alice\"", teamMap);
+        boolean consumed = SURVEX.parseExploTeamLine("explo-team \"Alice\"", teamMap);
         Assert.assertFalse(consumed);
         Assert.assertTrue(teamMap.isEmpty());
     }
@@ -26,8 +28,7 @@ public class SurvexTherionFormatTeamTest {
     @Test
     public void testTherionParseExploTeamLine() {
         Map<String, List<Trip.Role>> teamMap = new LinkedHashMap<>();
-        boolean consumed =
-                TherionFormat.getInstance().parseExploTeamLine("explo-team \"Alice\"", teamMap);
+        boolean consumed = THERION.parseExploTeamLine("explo-team \"Alice\"", teamMap);
         Assert.assertTrue(consumed);
         Assert.assertTrue(teamMap.containsKey("Alice"));
         List<Trip.Role> roles = teamMap.get("Alice");
@@ -42,7 +43,7 @@ public class SurvexTherionFormatTeamTest {
         existingRoles.add(Trip.Role.INSTRUMENTS);
         teamMap.put("Alice", existingRoles);
 
-        TherionFormat.getInstance().parseExploTeamLine("explo-team \"Alice\"", teamMap);
+        THERION.parseExploTeamLine("explo-team \"Alice\"", teamMap);
         List<Trip.Role> roles = teamMap.get("Alice");
         Assert.assertNotNull(roles);
         Assert.assertEquals(2, roles.size());
@@ -53,8 +54,7 @@ public class SurvexTherionFormatTeamTest {
     @Test
     public void testTherionParseExploTeamLineIgnoresNonMatch() {
         Map<String, List<Trip.Role>> teamMap = new LinkedHashMap<>();
-        boolean consumed =
-                TherionFormat.getInstance().parseExploTeamLine("team \"Alice\" notes", teamMap);
+        boolean consumed = THERION.parseExploTeamLine("team \"Alice\" notes", teamMap);
         Assert.assertFalse(consumed);
         Assert.assertTrue(teamMap.isEmpty());
     }
@@ -66,7 +66,7 @@ public class SurvexTherionFormatTeamTest {
         existingRoles.add(Trip.Role.EXPLORATION);
         teamMap.put("Alice", existingRoles);
 
-        TherionFormat.getInstance().parseExploTeamLine("explo-team \"Alice\"", teamMap);
+        THERION.parseExploTeamLine("explo-team \"Alice\"", teamMap);
         List<Trip.Role> roles = teamMap.get("Alice");
         Assert.assertNotNull(roles);
         Assert.assertEquals(1, roles.size());

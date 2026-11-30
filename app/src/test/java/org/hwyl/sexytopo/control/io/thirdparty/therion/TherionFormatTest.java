@@ -13,6 +13,8 @@ import org.junit.Test;
 
 public class TherionFormatTest {
 
+    private static final TherionFormat THERION = TherionFormat.getInstance();
+
     final String TEST_CONTENT =
             "encoding  utf-8\n"
                     + "survey dafung-down-west\n"
@@ -90,7 +92,7 @@ public class TherionFormatTest {
                 createTripWithTeam(
                         entry("Alice", Trip.Role.INSTRUMENTS, Trip.Role.EXPLORATION),
                         entry("Bob", Trip.Role.BOOK));
-        String result = TherionFormat.getInstance().formatTeamLines(trip);
+        String result = THERION.formatTeamLines(trip);
         Assert.assertTrue(result.contains("team \"Alice\" instruments"));
         Assert.assertFalse(result.contains("explorer"));
         Assert.assertTrue(result.contains("team \"Bob\" notes"));
@@ -101,7 +103,7 @@ public class TherionFormatTest {
         Trip trip =
                 createTripWithTeam(
                         entry("Alice", Trip.Role.INSTRUMENTS), entry("Bob", Trip.Role.EXPLORATION));
-        String result = TherionFormat.getInstance().formatTeamLines(trip);
+        String result = THERION.formatTeamLines(trip);
         Assert.assertTrue(result.contains("team \"Alice\" instruments"));
         Assert.assertFalse(result.contains("Bob"));
     }
@@ -112,7 +114,7 @@ public class TherionFormatTest {
                 createTripWithTeam(
                         entry("Alice", Trip.Role.INSTRUMENTS, Trip.Role.EXPLORATION),
                         entry("Bob", Trip.Role.BOOK));
-        String result = TherionFormat.getInstance().formatExploTeamLines(trip);
+        String result = THERION.formatExploTeamLines(trip);
         Assert.assertTrue(result.contains("explo-team \"Alice\""));
         Assert.assertFalse(result.contains("Bob"));
     }
@@ -120,14 +122,14 @@ public class TherionFormatTest {
     @Test
     public void testExploTeamForExplorerOnlyMember() {
         Trip trip = createTripWithTeam(entry("Bob", Trip.Role.EXPLORATION));
-        String result = TherionFormat.getInstance().formatExploTeamLines(trip);
+        String result = THERION.formatExploTeamLines(trip);
         Assert.assertTrue(result.contains("explo-team \"Bob\""));
     }
 
     @Test
     public void testTeamLinesSkipMembersWithNoRoles() {
         Trip trip = createTripWithTeam(entry("Alice", Trip.Role.INSTRUMENTS), entryNoRoles("Bob"));
-        String result = TherionFormat.getInstance().formatTeamLines(trip);
+        String result = THERION.formatTeamLines(trip);
         Assert.assertTrue(result.contains("team \"Alice\" instruments"));
         Assert.assertFalse(result.contains("Bob"));
     }
@@ -135,7 +137,7 @@ public class TherionFormatTest {
     @Test
     public void testTeamLinesDogRoleOutputsAssistant() {
         Trip trip = createTripWithTeam(entry("Fido", Trip.Role.DOG));
-        String result = TherionFormat.getInstance().formatTeamLines(trip);
+        String result = THERION.formatTeamLines(trip);
         Assert.assertTrue(result.contains("assistant"));
     }
 
@@ -148,7 +150,7 @@ public class TherionFormatTest {
         Survey survey = BasicTestSurveyCreator.createEmptySurvey();
         SurveyUpdater.updateWithNewStation(survey, new Leg(5, 225, -10, true));
 
-        String centrelineData = TherionFormat.getInstance().getCentrelineData(survey);
+        String centrelineData = THERION.getCentrelineData(survey);
 
         Assert.assertTrue(centrelineData.contains("2\t1\t5.000\t45.00\t10.00"));
         Assert.assertFalse(centrelineData.contains("1\t2\t5.000\t225.00\t-10.00"));
@@ -159,7 +161,7 @@ public class TherionFormatTest {
         // Therion can't average repeated legs yet, so it still gets the averaged line
         Survey oneNorth = BasicTestSurveyCreator.createStraightNorthThroughRepeats();
 
-        String centrelineData = TherionFormat.getInstance().getCentrelineData(oneNorth);
+        String centrelineData = THERION.getCentrelineData(oneNorth);
 
         Assert.assertTrue(centrelineData.contains("1\t2\t5.000\t0.00\t0.00"));
         long commentedRawReadingLines =
@@ -176,7 +178,7 @@ public class TherionFormatTest {
         trip.setInstrument("DistoX2");
         survey.setTrip(trip);
 
-        String metadata = TherionFormat.getInstance().getMetadata(survey);
+        String metadata = THERION.getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("instrument insts \"DistoX2\""));
         Assert.assertFalse(metadata.contains("#instrument insts \"\""));
@@ -189,7 +191,7 @@ public class TherionFormatTest {
         trip.setInstrument("   ");
         survey.setTrip(trip);
 
-        String metadata = TherionFormat.getInstance().getMetadata(survey);
+        String metadata = THERION.getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("#instrument insts \"\""));
     }
@@ -201,7 +203,7 @@ public class TherionFormatTest {
         trip.setSurveyDate(new java.util.Date(0)); // 1970.01.01
         survey.setTrip(trip);
 
-        String metadata = TherionFormat.getInstance().getMetadata(survey);
+        String metadata = THERION.getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("date 1970.01.01"));
         Assert.assertFalse(metadata.contains("1970-01-01"));
@@ -215,7 +217,7 @@ public class TherionFormatTest {
         trip.setExplorationDateLinked(true); // default, but explicit for clarity
         survey.setTrip(trip);
 
-        String metadata = TherionFormat.getInstance().getMetadata(survey);
+        String metadata = THERION.getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("explo-date 1970.01.01"));
         Assert.assertFalse(metadata.contains("#explo-date "));
@@ -229,7 +231,7 @@ public class TherionFormatTest {
         trip.setExplorationDate(new java.util.Date(0)); // 1970.01.01
         survey.setTrip(trip);
 
-        String metadata = TherionFormat.getInstance().getMetadata(survey);
+        String metadata = THERION.getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("explo-date 1970.01.01"));
         Assert.assertFalse(metadata.contains("#explo-date "));
@@ -243,7 +245,7 @@ public class TherionFormatTest {
         trip.setExplorationDate(null);
         survey.setTrip(trip);
 
-        String metadata = TherionFormat.getInstance().getMetadata(survey);
+        String metadata = THERION.getMetadata(survey);
 
         Assert.assertTrue(metadata.contains("#explo-date "));
     }
@@ -257,14 +259,13 @@ public class TherionFormatTest {
         survey.setTrip(trip);
 
         String updated =
-                TherionFormat.getInstance()
-                        .updateOriginalContent(survey, TEST_CONTENT, Collections.emptyList());
+                THERION.updateOriginalContent(survey, TEST_CONTENT, Collections.emptyList());
         String[] lines = updated.split("\n");
 
         int centrelineIndex = indexOfLine(lines, "centreline");
         Assert.assertTrue("centreline line not found", centrelineIndex >= 0);
 
-        String expectedCopyrightLine = TherionFormat.getInstance().getCopyrightLine(survey).trim();
+        String expectedCopyrightLine = THERION.getCopyrightLine(survey).trim();
         Assert.assertEquals(expectedCopyrightLine, lines[centrelineIndex + 1]);
     }
 
@@ -275,8 +276,7 @@ public class TherionFormatTest {
         survey.setTrip(trip);
 
         String updated =
-                TherionFormat.getInstance()
-                        .updateOriginalContent(survey, TEST_CONTENT, Collections.emptyList());
+                THERION.updateOriginalContent(survey, TEST_CONTENT, Collections.emptyList());
 
         Assert.assertFalse(updated.contains("copyright"));
     }
@@ -309,7 +309,7 @@ public class TherionFormatTest {
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
         survey.getOrigin().setExtendedElevationDirection(ExtendedElevationDirection.LEFT);
 
-        String commands = TherionFormat.getInstance().getExtendCommands(survey);
+        String commands = THERION.getExtendCommands(survey);
 
         Assert.assertTrue(commands, commands.startsWith("extend start 1\nextend left 1\n"));
     }
@@ -318,7 +318,7 @@ public class TherionFormatTest {
     public void testSurveyStartingRightNeedsOnlyTheStart() {
         Survey survey = BasicTestSurveyCreator.createStraightNorth();
 
-        String commands = TherionFormat.getInstance().getExtendCommands(survey);
+        String commands = THERION.getExtendCommands(survey);
 
         Assert.assertEquals("extend start 1\n", commands);
     }
