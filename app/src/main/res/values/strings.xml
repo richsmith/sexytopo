@@ -569,7 +569,7 @@
     <string name="settings_instruments_summary">Instrument tolerances, calibration</string>
     <string name="settings_developer_summary">Debugging options</string>
     <string name="settings_theme_title">Theme</string>
-    <string name="settings_theme_summary">Join the dark side? (Restarts app, so save your survey before changing!)</string>
+    <string name="settings_theme_summary">Join the dark side?</string>
     <string-array name="settings_theme_entries">
         <item>System default</item>
         <item>Light</item>

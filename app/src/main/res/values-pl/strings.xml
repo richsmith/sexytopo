@@ -512,7 +512,7 @@
     <string name="settings_general_title">Ogólne</string>
     <string name="settings_general_summary">Motyw, orientacja, wibracje</string>
     <string name="settings_theme_title">Motyw</string>
-    <string name="settings_theme_summary">Przejść na ciemną stronę? (Restartuje aplikację, więc zapisz pomiar przed zmianą!)</string>
+    <string name="settings_theme_summary">Przejść na ciemną stronę?</string>
     <string-array name="settings_theme_entries">
         <item>Domyślny systemowy</item>
         <item>Jasny</item>

@@ -512,7 +512,7 @@
     <string name="settings_general_title">General</string>
     <string name="settings_general_summary">Tema, orientación, vibración</string>
     <string name="settings_theme_title">Tema</string>
-    <string name="settings_theme_summary">¿Unirse al lado oscuro? (¡Reinicia la aplicación, así que guarda tu topografía antes de cambiar!)</string>
+    <string name="settings_theme_summary">¿Unirse al lado oscuro?</string>
     <string-array name="settings_theme_entries">
         <item>Predeterminado del sistema</item>
         <item>Claro</item>

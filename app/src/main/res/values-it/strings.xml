@@ -512,7 +512,7 @@
     <string name="settings_general_title">Generale</string>
     <string name="settings_general_summary">Tema, orientamento, vibrazione</string>
     <string name="settings_theme_title">Tema</string>
-    <string name="settings_theme_summary">Passare al lato oscuro? (Riavvia l\'app, quindi salva il rilievo prima di cambiare!)</string>
+    <string name="settings_theme_summary">Passare al lato oscuro?</string>
     <string-array name="settings_theme_entries">
         <item>Predefinito di sistema</item>
         <item>Chiaro</item>

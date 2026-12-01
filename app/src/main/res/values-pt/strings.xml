@@ -512,7 +512,7 @@
     <string name="settings_general_title">Geral</string>
     <string name="settings_general_summary">Tema, orientação, vibração</string>
     <string name="settings_theme_title">Tema</string>
-    <string name="settings_theme_summary">Juntar-se ao lado negro? (Reinicia a aplicação, guarde a topografia antes de mudar!)</string>
+    <string name="settings_theme_summary">Juntar-se ao lado negro?</string>
     <string-array name="settings_theme_entries">
         <item>Predefinição do sistema</item>
         <item>Claro</item>

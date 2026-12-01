@@ -512,7 +512,7 @@
     <string name="settings_general_title">Allgemeines</string>
     <string name="settings_general_summary">Farbschema, Ausrichtung, Vibration</string>
     <string name="settings_theme_title">Farbschema</string>
-    <string name="settings_theme_summary">Nachtmodus verwenden? (Startet die App neu, Datei vor dem Wechseln speichern!)</string>
+    <string name="settings_theme_summary">Nachtmodus verwenden?</string>
     <string-array name="settings_theme_entries">
         <item>Standard-Einstellung</item>
         <item>Hell</item>

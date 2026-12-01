@@ -512,7 +512,7 @@
     <string name="settings_general_title">Général</string>
     <string name="settings_general_summary">Thème, orientation, vibration</string>
     <string name="settings_theme_title">Thème</string>
-    <string name="settings_theme_summary">Rejoignez le côté obscur ? (Redémarre l\'application, donc sauvegardez votre relevé avant de changer !)</string>
+    <string name="settings_theme_summary">Rejoignez le côté obscur ?</string>
     <string-array name="settings_theme_entries">
         <item>Par défaut du système</item>
         <item>Clair</item>
