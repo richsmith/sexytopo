@@ -39,6 +39,10 @@
         <item>transparent</item>
         <item>white</item>
     </string-array>
+    <string-array name="settings_length_unit_values">
+        <item>metres</item>
+        <item>feet</item>
+    </string-array>
     <string-array name="settings_lrud_direction_values">
         <item>survey</item>
         <item>shot</item>

@@ -17,6 +17,8 @@ import java.util.List;
 import java.util.Map;
 import org.hwyl.sexytopo.R;
 import org.hwyl.sexytopo.SexyTopoConstants;
+import org.hwyl.sexytopo.control.preferences.GeneralPreferences;
+import org.hwyl.sexytopo.control.preferences.LengthUnit;
 import org.hwyl.sexytopo.control.survey.GraphToListTranslator;
 import org.hwyl.sexytopo.model.survey.Station;
 import org.hwyl.sexytopo.model.survey.Survey;
@@ -79,6 +81,14 @@ public class TableRowAdapter extends RecyclerView.Adapter<TableRowAdapter.TableR
         return fieldToTableCol;
     }
 
+    /** A cell's value as shown: a distance in the chosen unit, anything else as it is. */
+    static Object toDisplay(TableCol col, Object value, LengthUnit lengthUnit) {
+        if (col == TableCol.DISTANCE && value instanceof Float) {
+            return lengthUnit.fromMetres((Float) value);
+        }
+        return value;
+    }
+
     /** Adds or removes the strike-through flag, leaving any other paint flags alone. */
     static int strikeThroughFlags(int paintFlags, boolean strikeThrough) {
         if (strikeThrough) {
@@ -98,9 +108,13 @@ public class TableRowAdapter extends RecyclerView.Adapter<TableRowAdapter.TableR
     public void onBindViewHolder(@NonNull TableRowViewHolder holder, int position) {
         GraphToListTranslator.SurveyListEntry entry = entries.get(position);
         Map<TableCol, Object> map = GraphToListTranslator.createMap(entry);
+        LengthUnit lengthUnit = GeneralPreferences.getLengthUnit();
 
         for (TableCol col : TableCol.values()) {
-            String display = map.containsKey(col) ? col.format(map.get(col)) : "?";
+            String display =
+                    map.containsKey(col)
+                            ? col.format(toDisplay(col, map.get(col), lengthUnit))
+                            : "?";
             int id = TABLE_COL_TO_ANDROID_ID.get(col);
             TextView textView = holder.itemView.findViewById(id);
 

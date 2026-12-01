@@ -8,6 +8,8 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import androidx.core.content.ContextCompat;
 import org.hwyl.sexytopo.R;
+import org.hwyl.sexytopo.control.preferences.GeneralPreferences;
+import org.hwyl.sexytopo.control.preferences.LengthUnit;
 import org.hwyl.sexytopo.control.preferences.SketchPreferences;
 import org.hwyl.sexytopo.control.util.TextTools;
 import org.hwyl.sexytopo.model.geometry.Projection2D;
@@ -32,6 +34,9 @@ class OverlayRenderer {
 
     private float legendTickSizePx;
 
+    private LengthUnit lengthUnit = LengthUnit.METRES;
+    private String lengthUnitSymbol = "m";
+
     private float surveyLength = 0;
     private float surveyHeight = 0;
 
@@ -51,6 +56,9 @@ class OverlayRenderer {
         SketchPaints.setUpLegendPaint(context, legendPaint);
 
         legendTickSizePx = dpToPixels(LEGEND_TICK_SIZE_DP);
+
+        lengthUnit = GeneralPreferences.getLengthUnit();
+        lengthUnitSymbol = context.getString(lengthUnit.getSymbolStringId());
     }
 
     /** The survey's length and vertical range, as shown in the legend. */
@@ -68,7 +76,7 @@ class OverlayRenderer {
         float viewOffsetY = viewport.getOffsetY();
         float viewScale = viewport.getScale();
 
-        int tickSizeInMetres = getMinorGridBoxSize();
+        float tickSizeInMetres = lengthUnit.toMetres(getMinorGridBoxSize());
         int numberTicksJustBeforeViewpointOffsetX = (int) (viewOffsetX / tickSizeInMetres);
 
         for (int n = numberTicksJustBeforeViewpointOffsetX; true; n++) {
@@ -94,12 +102,13 @@ class OverlayRenderer {
         }
     }
 
-    /** The minor grid spacing in metres, coarser as the view zooms out. */
+    /** The minor grid spacing in the chosen length unit, coarser as the view zooms out. */
     private int getMinorGridBoxSize() {
 
-        if (viewport.getScale() > 15) {
+        float pixelsPerUnit = viewport.getScale() * lengthUnit.toMetres(1);
+        if (pixelsPerUnit > 15) {
             return 1;
-        } else if (viewport.getScale() > 2) {
+        } else if (pixelsPerUnit > 2) {
             return 10;
         } else {
             return 100;
@@ -111,9 +120,9 @@ class OverlayRenderer {
         String surveyLabel =
                 state.getSurvey().getName()
                         + " L"
-                        + TextTools.formatTo0dpWithComma(surveyLength)
+                        + TextTools.formatTo0dpWithComma(lengthUnit.fromMetres(surveyLength))
                         + " V"
-                        + TextTools.formatTo0dpWithComma(surveyHeight);
+                        + TextTools.formatTo0dpWithComma(lengthUnit.fromMetres(surveyHeight));
 
         float legendSize = legendPaint.getTextSize();
         float offsetX = legendSize * 1.25f;
@@ -123,7 +132,7 @@ class OverlayRenderer {
         canvas.drawText(surveyLabel, x, y, legendPaint);
 
         int minorGridSize = getMinorGridBoxSize();
-        float scaleWidth = viewport.getScale() * minorGridSize;
+        float scaleWidth = viewport.getScale() * lengthUnit.toMetres(minorGridSize);
         float scaleOffsetY = offsetY * 2;
         float scaleY = height - scaleOffsetY;
         legendPaint.setStyle(Paint.Style.STROKE);
@@ -134,7 +143,7 @@ class OverlayRenderer {
         scalePath.lineTo(x + scaleWidth, scaleY - legendTickSizePx);
         canvas.drawPath(scalePath, legendPaint);
         legendPaint.setStyle(Paint.Style.FILL);
-        String scaleLabel = minorGridSize + "m";
+        String scaleLabel = minorGridSize + lengthUnitSymbol;
         canvas.drawText(scaleLabel, x + scaleWidth + 0.3f * legendSize, scaleY, legendPaint);
     }
 

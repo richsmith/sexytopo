@@ -255,7 +255,7 @@
     <string name="manual_add_splay_title">Adicionar Raio</string>
     <string name="manual_edit_leg_title">Editar Trecho</string>
     <string name="manual_edit_splay_title">Editar Raio</string>
-    <string name="manual_edit_distance">Distância (m)</string>
+    <string name="manual_edit_distance">Distância (%1$s)</string>
     <string name="manual_edit_distance_error">Distância incorreta</string>
     <string name="manual_edit_azimuth">Azimute (&#176;)</string>
     <string name="manual_edit_azimuth_error">Azimute incorreto</string>
@@ -265,10 +265,10 @@
     <string name="sec">Seg</string>
     <string name="manual_edit_inclination">Inclinação (&#176;)</string>
     <string name="manual_edit_inclination_error">Inclinação incorreta</string>
-    <string name="manual_edit_left">Esquerda (m)</string>
-    <string name="manual_edit_right">Direita (m)</string>
-    <string name="manual_edit_up">Cima (m)</string>
-    <string name="manual_edit_down">Baixo (m)</string>
+    <string name="manual_edit_left">Esquerda (%1$s)</string>
+    <string name="manual_edit_right">Direita (%1$s)</string>
+    <string name="manual_edit_up">Cima (%1$s)</string>
+    <string name="manual_edit_down">Baixo (%1$s)</string>
     <string name="manual_edit_from_station">Da estação</string>
     <string name="manual_edit_from_station_error">Estação de origem inválida</string>
     <string name="manual_edit_to_station">Para a estação</string>
@@ -497,13 +497,13 @@
     <string name="stats_title_this_survey">Topografia Atual</string>
     <string name="stats_title_linked_surveys">Todas as Topografias Ligadas</string>
     <string name="stats_number_linked_surveys">Número de Topografias</string>
-    <string name="stats_length">Comprimento (m)</string>
-    <string name="stats_vertical_range">Intervalo Vertical (m)</string>
+    <string name="stats_length">Comprimento (%1$s)</string>
+    <string name="stats_vertical_range">Intervalo Vertical (%1$s)</string>
     <string name="stats_number_stations">Número de Estações</string>
     <string name="stats_number_legs">Número de Trechos</string>
     <string name="stats_number_splays">Número de Raios</string>
-    <string name="stats_longest_leg">Trecho Mais Longo (m)</string>
-    <string name="stats_shortest_leg">Trecho Mais Curto (m)</string>
+    <string name="stats_longest_leg">Trecho Mais Longo (%1$s)</string>
+    <string name="stats_shortest_leg">Trecho Mais Curto (%1$s)</string>
     <string name="settings_survey_title">Definições de levantamento</string>
     <string name="settings_survey_plan_cross_section_scale">Escala das secções (Planta)</string>
     <string name="settings_survey_elevation_cross_section_scale">Escala das secções (Elevação)</string>
@@ -524,6 +524,12 @@
         <item>Predefinição do sistema</item>
         <item>Forçar Vertical</item>
         <item>Forçar Horizontal</item>
+    </string-array>
+    <string name="settings_length_unit_title">Unidades de comprimento</string>
+    <string name="settings_length_unit_summary">Unidades para mostrar e introduzir distâncias. Os levantamentos são sempre guardados em metros</string>
+    <string-array name="settings_length_unit_entries">
+        <item>Metros</item>
+        <item>Pés</item>
     </string-array>
     <string-array name="settings_calibration_algorithm_entries">
         <item>Auto</item>

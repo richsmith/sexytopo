@@ -255,7 +255,7 @@
     <string name="manual_add_splay_title">Dimension oder Hilfslinie hinzufügen</string>
     <string name="manual_edit_leg_title">Messstrecke bearbeiten</string>
     <string name="manual_edit_splay_title">Peilung bearbeiten</string>
-    <string name="manual_edit_distance">Distanz (m)</string>
+    <string name="manual_edit_distance">Distanz (%1$s)</string>
     <string name="manual_edit_distance_error">Fehlerhafte Distanzmessung</string>
     <string name="manual_edit_azimuth">Azimut (°)</string>
     <string name="manual_edit_azimuth_error">Fehlerhafte Richtungsmessung</string>
@@ -265,10 +265,10 @@
     <string name="sec">Sek</string>
     <string name="manual_edit_inclination">Neigung (°)</string>
     <string name="manual_edit_inclination_error">Fehlerhafte Neigungsmessung</string>
-    <string name="manual_edit_left">Links (m)</string>
-    <string name="manual_edit_right">Rechts (m)</string>
-    <string name="manual_edit_up">Nach oben (m)</string>
-    <string name="manual_edit_down">Nach unten (m)</string>
+    <string name="manual_edit_left">Links (%1$s)</string>
+    <string name="manual_edit_right">Rechts (%1$s)</string>
+    <string name="manual_edit_up">Nach oben (%1$s)</string>
+    <string name="manual_edit_down">Nach unten (%1$s)</string>
     <string name="manual_edit_from_station">Von Station</string>
     <string name="manual_edit_from_station_error">Ungültige Startstation</string>
     <string name="manual_edit_to_station">Zur Station</string>
@@ -497,13 +497,13 @@
     <string name="stats_title_this_survey">Aktuelle Vermessung</string>
     <string name="stats_title_linked_surveys">Alle verknüpften Vermessungsdateien</string>
     <string name="stats_number_linked_surveys">Anzahl Vermessungsdateien</string>
-    <string name="stats_length">Länge (m)</string>
-    <string name="stats_vertical_range">Vertikaler Bereich (Höhenausdehnung) (m)</string>
+    <string name="stats_length">Länge (%1$s)</string>
+    <string name="stats_vertical_range">Vertikaler Bereich (Höhenausdehnung) (%1$s)</string>
     <string name="stats_number_stations">Anzahl Messpunkte</string>
     <string name="stats_number_legs">Anzahl Messstrecken</string>
     <string name="stats_number_splays">Anzahl Dimensionen und Hilfslinien</string>
-    <string name="stats_longest_leg">Längste Messstrecke (m)</string>
-    <string name="stats_shortest_leg">Kürzeste Messstrecke (m)</string>
+    <string name="stats_longest_leg">Längste Messstrecke (%1$s)</string>
+    <string name="stats_shortest_leg">Kürzeste Messstrecke (%1$s)</string>
     <string name="settings_survey_title">Vermessungseinstellungen</string>
     <string name="settings_survey_plan_cross_section_scale">Querschnittsmaßstab (Grundriss)</string>
     <string name="settings_survey_elevation_cross_section_scale">Querschnittsmaßstab (Seitenriss)</string>
@@ -524,6 +524,12 @@
         <item>Standard-Einstellung</item>
         <item>Hochformat erzwingen</item>
         <item>Querformat erzwingen</item>
+    </string-array>
+    <string name="settings_length_unit_title">Längeneinheit</string>
+    <string name="settings_length_unit_summary">Einheit für die Anzeige und Eingabe von Entfernungen. Vermessungen werden immer in Metern gespeichert</string>
+    <string-array name="settings_length_unit_entries">
+        <item>Meter</item>
+        <item>Fuß</item>
     </string-array>
     <string-array name="settings_calibration_algorithm_entries">
         <item>Auto</item>

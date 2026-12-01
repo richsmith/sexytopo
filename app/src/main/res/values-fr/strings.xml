@@ -255,7 +255,7 @@
     <string name="manual_add_splay_title">Ajouter une radiale</string>
     <string name="manual_edit_leg_title">Modifier le segment</string>
     <string name="manual_edit_splay_title">Modifier la radiale</string>
-    <string name="manual_edit_distance">Distance (m)</string>
+    <string name="manual_edit_distance">Distance (%1$s)</string>
     <string name="manual_edit_distance_error">Distance incorrecte</string>
     <string name="manual_edit_azimuth">Azimut (&#176;)</string>
     <string name="manual_edit_azimuth_error">Azimut incorrect</string>
@@ -265,10 +265,10 @@
     <string name="sec">Sec</string>
     <string name="manual_edit_inclination">Inclinaison (&#176;)</string>
     <string name="manual_edit_inclination_error">Inclinaison incorrecte</string>
-    <string name="manual_edit_left">Gauche (m)</string>
-    <string name="manual_edit_right">Droite (m)</string>
-    <string name="manual_edit_up">Haut (m)</string>
-    <string name="manual_edit_down">Bas (m)</string>
+    <string name="manual_edit_left">Gauche (%1$s)</string>
+    <string name="manual_edit_right">Droite (%1$s)</string>
+    <string name="manual_edit_up">Haut (%1$s)</string>
+    <string name="manual_edit_down">Bas (%1$s)</string>
     <string name="manual_edit_from_station">Station de départ</string>
     <string name="manual_edit_from_station_error">Station de départ invalide</string>
     <string name="manual_edit_to_station">Station d\'arrivée</string>
@@ -497,13 +497,13 @@
     <string name="stats_title_this_survey">Topographie actuelle</string>
     <string name="stats_title_linked_surveys">Toutes les topographies liées</string>
     <string name="stats_number_linked_surveys">Nombre de topographies</string>
-    <string name="stats_length">Longueur (m)</string>
-    <string name="stats_vertical_range">Plage verticale (m)</string>
+    <string name="stats_length">Longueur (%1$s)</string>
+    <string name="stats_vertical_range">Plage verticale (%1$s)</string>
     <string name="stats_number_stations">Nombre de stations</string>
     <string name="stats_number_legs">Nombre de segments</string>
     <string name="stats_number_splays">Nombre de radiales</string>
-    <string name="stats_longest_leg">Segment le plus long (m)</string>
-    <string name="stats_shortest_leg">Segment le plus court (m)</string>
+    <string name="stats_longest_leg">Segment le plus long (%1$s)</string>
+    <string name="stats_shortest_leg">Segment le plus court (%1$s)</string>
     <string name="settings_survey_title">Paramètres du levé</string>
     <string name="settings_survey_plan_cross_section_scale">Échelle des coupes (Plan)</string>
     <string name="settings_survey_elevation_cross_section_scale">Échelle des coupes (Élévation)</string>
@@ -524,6 +524,12 @@
         <item>Par défaut du système</item>
         <item>Forcer l\'affichage portrait</item>
         <item>Forcer l\'affichage paysage</item>
+    </string-array>
+    <string name="settings_length_unit_title">Unités de longueur</string>
+    <string name="settings_length_unit_summary">Unités d\'affichage et de saisie des distances. Les topographies sont toujours enregistrées en mètres</string>
+    <string-array name="settings_length_unit_entries">
+        <item>Mètres</item>
+        <item>Pieds</item>
     </string-array>
     <string-array name="settings_calibration_algorithm_entries">
         <item>Automatique</item>

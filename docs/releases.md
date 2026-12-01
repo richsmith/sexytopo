@@ -1,3 +1,6 @@
+# Unreleased
+- New setting (under General) to change display from metres to feet
+
 # 2026-11-27 1.16.0
 - New area sketching tool for marking filled regions such as water
 - Sketch lines can now be given a semantic type (e.g. wall)

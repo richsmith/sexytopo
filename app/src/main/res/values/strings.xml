@@ -279,7 +279,7 @@
     <string name="manual_add_splay_title">Add Splay</string>
     <string name="manual_edit_leg_title">Edit Leg</string>
     <string name="manual_edit_splay_title">Edit Splay</string>
-    <string name="manual_edit_distance">Distance (m)</string>
+    <string name="manual_edit_distance">Distance (%1$s)</string>
     <string name="manual_edit_distance_error">Bad distance</string>
     <string name="manual_edit_azimuth">Azimuth (&#176;)</string>
     <string name="manual_edit_azimuth_error">Bad azimuth</string>
@@ -289,10 +289,10 @@
     <string name="sec">Sec</string>
     <string name="manual_edit_inclination">Inclination (&#176;)</string>
     <string name="manual_edit_inclination_error">Bad inclination</string>
-    <string name="manual_edit_left">Left (m)</string>
-    <string name="manual_edit_right">Right (m)</string>
-    <string name="manual_edit_up">Up (m)</string>
-    <string name="manual_edit_down">Down (m)</string>
+    <string name="manual_edit_left">Left (%1$s)</string>
+    <string name="manual_edit_right">Right (%1$s)</string>
+    <string name="manual_edit_up">Up (%1$s)</string>
+    <string name="manual_edit_down">Down (%1$s)</string>
     <string name="manual_edit_from_station">From</string>
     <string name="manual_edit_from_station_error">Invalid from station</string>
     <string name="manual_edit_to_station">To</string>
@@ -549,13 +549,13 @@
     <string name="stats_title_this_survey">Current Survey</string>
     <string name="stats_title_linked_surveys">All Linked Surveys</string>
     <string name="stats_number_linked_surveys">Number of Surveys</string>
-    <string name="stats_length">Length (m)</string>
-    <string name="stats_vertical_range">Vertical Range (m)</string>
+    <string name="stats_length">Length (%1$s)</string>
+    <string name="stats_vertical_range">Vertical Range (%1$s)</string>
     <string name="stats_number_stations">Number of Stations</string>
     <string name="stats_number_legs">Number of Legs</string>
     <string name="stats_number_splays">Number of Splays</string>
-    <string name="stats_longest_leg">Longest Leg (m)</string>
-    <string name="stats_shortest_leg">Shortest Leg (m)</string>
+    <string name="stats_longest_leg">Longest Leg (%1$s)</string>
+    <string name="stats_shortest_leg">Shortest Leg (%1$s)</string>
 
     <!-- Settings -->
     <string name="settings_survey_title">Survey Settings</string>
@@ -582,6 +582,14 @@
         <item>Force Portrait</item>
         <item>Force Landscape</item>
     </string-array>
+    <string name="settings_length_unit_title">Length units</string>
+    <string name="settings_length_unit_summary">Units for showing and entering distances. Surveys are always saved in metres</string>
+    <string-array name="settings_length_unit_entries">
+        <item>Metres</item>
+        <item>Feet</item>
+    </string-array>
+    <string name="unit_metres_symbol" translatable="false">m</string>
+    <string name="unit_feet_symbol" translatable="false">ft</string>
     <string-array name="settings_calibration_algorithm_entries">
         <item>Auto</item>
         <item>Linear</item>

@@ -145,6 +145,10 @@ public class GeneralPreferences {
         return getBoolean("pref_highlight_latest_leg", true);
     }
 
+    public static LengthUnit getLengthUnit() {
+        return LengthUnit.fromPreferenceValue(getString("pref_length_unit", "metres"));
+    }
+
     // ********** Table ***********
 
     public static boolean isManualControlsEnabled() {

@@ -255,7 +255,7 @@
     <string name="manual_add_splay_title">Aggiungi Splay</string>
     <string name="manual_edit_leg_title">Modifica Tratto</string>
     <string name="manual_edit_splay_title">Modifica Splay</string>
-    <string name="manual_edit_distance">Distanza (m)</string>
+    <string name="manual_edit_distance">Distanza (%1$s)</string>
     <string name="manual_edit_distance_error">Distanza errata</string>
     <string name="manual_edit_azimuth">Azimut (&#176;)</string>
     <string name="manual_edit_azimuth_error">Azimut errato</string>
@@ -265,10 +265,10 @@
     <string name="sec">Sec</string>
     <string name="manual_edit_inclination">Inclinazione (&#176;)</string>
     <string name="manual_edit_inclination_error">Inclinazione errata</string>
-    <string name="manual_edit_left">Sinistra (m)</string>
-    <string name="manual_edit_right">Destra (m)</string>
-    <string name="manual_edit_up">Su (m)</string>
-    <string name="manual_edit_down">Giù (m)</string>
+    <string name="manual_edit_left">Sinistra (%1$s)</string>
+    <string name="manual_edit_right">Destra (%1$s)</string>
+    <string name="manual_edit_up">Su (%1$s)</string>
+    <string name="manual_edit_down">Giù (%1$s)</string>
     <string name="manual_edit_from_station">Dalla stazione</string>
     <string name="manual_edit_from_station_error">Stazione di partenza non valida</string>
     <string name="manual_edit_to_station">Alla stazione</string>
@@ -497,13 +497,13 @@
     <string name="stats_title_this_survey">Rilievo Corrente</string>
     <string name="stats_title_linked_surveys">Tutti i Rilievi Collegati</string>
     <string name="stats_number_linked_surveys">Numero di Rilievi</string>
-    <string name="stats_length">Lunghezza (m)</string>
-    <string name="stats_vertical_range">Dislivello (m)</string>
+    <string name="stats_length">Lunghezza (%1$s)</string>
+    <string name="stats_vertical_range">Dislivello (%1$s)</string>
     <string name="stats_number_stations">Numero di Stazioni</string>
     <string name="stats_number_legs">Numero di Tratti</string>
     <string name="stats_number_splays">Numero di Splay</string>
-    <string name="stats_longest_leg">Tratto Più Lungo (m)</string>
-    <string name="stats_shortest_leg">Tratto Più Corto (m)</string>
+    <string name="stats_longest_leg">Tratto Più Lungo (%1$s)</string>
+    <string name="stats_shortest_leg">Tratto Più Corto (%1$s)</string>
     <string name="settings_survey_title">Impostazioni rilievo</string>
     <string name="settings_survey_plan_cross_section_scale">Scala delle sezioni (Pianta)</string>
     <string name="settings_survey_elevation_cross_section_scale">Scala delle sezioni (Elevazione)</string>
@@ -524,6 +524,12 @@
         <item>Predefinito di sistema</item>
         <item>Forza Verticale</item>
         <item>Forza Orizzontale</item>
+    </string-array>
+    <string name="settings_length_unit_title">Unità di lunghezza</string>
+    <string name="settings_length_unit_summary">Unità per visualizzare e inserire le distanze. I rilievi vengono sempre salvati in metri</string>
+    <string-array name="settings_length_unit_entries">
+        <item>Metri</item>
+        <item>Piedi</item>
     </string-array>
     <string-array name="settings_calibration_algorithm_entries">
         <item>Auto</item>

@@ -255,7 +255,7 @@
     <string name="manual_add_splay_title">Dodaj pomiar szczegółowy</string>
     <string name="manual_edit_leg_title">Edytuj ciąg</string>
     <string name="manual_edit_splay_title">Edytuj pomiar szczegółowy</string>
-    <string name="manual_edit_distance">Odległość (m)</string>
+    <string name="manual_edit_distance">Odległość (%1$s)</string>
     <string name="manual_edit_distance_error">Nieprawidłowa odległość</string>
     <string name="manual_edit_azimuth">Azymut (&#176;)</string>
     <string name="manual_edit_azimuth_error">Nieprawidłowy azymut</string>
@@ -265,10 +265,10 @@
     <string name="sec">Sek</string>
     <string name="manual_edit_inclination">Nachylenie (&#176;)</string>
     <string name="manual_edit_inclination_error">Nieprawidłowe nachylenie</string>
-    <string name="manual_edit_left">Lewo (m)</string>
-    <string name="manual_edit_right">Prawo (m)</string>
-    <string name="manual_edit_up">Góra (m)</string>
-    <string name="manual_edit_down">Dół (m)</string>
+    <string name="manual_edit_left">Lewo (%1$s)</string>
+    <string name="manual_edit_right">Prawo (%1$s)</string>
+    <string name="manual_edit_up">Góra (%1$s)</string>
+    <string name="manual_edit_down">Dół (%1$s)</string>
     <string name="manual_edit_from_station">Z</string>
     <string name="manual_edit_from_station_error">Nieprawidłowe stanowisko początkowe</string>
     <string name="manual_edit_to_station">Do</string>
@@ -497,13 +497,13 @@
     <string name="stats_title_this_survey">Bieżący pomiar</string>
     <string name="stats_title_linked_surveys">Wszystkie połączone pomiary</string>
     <string name="stats_number_linked_surveys">Liczba pomiarów</string>
-    <string name="stats_length">Długość (m)</string>
-    <string name="stats_vertical_range">Zasięg pionowy (m)</string>
+    <string name="stats_length">Długość (%1$s)</string>
+    <string name="stats_vertical_range">Zasięg pionowy (%1$s)</string>
     <string name="stats_number_stations">Liczba stanowisk</string>
     <string name="stats_number_legs">Liczba ciągów</string>
     <string name="stats_number_splays">Liczba pomiarów szczegółowych</string>
-    <string name="stats_longest_leg">Najdłuższy ciąg (m)</string>
-    <string name="stats_shortest_leg">Najkrótszy ciąg (m)</string>
+    <string name="stats_longest_leg">Najdłuższy ciąg (%1$s)</string>
+    <string name="stats_shortest_leg">Najkrótszy ciąg (%1$s)</string>
     <string name="settings_survey_title">Ustawienia pomiaru</string>
     <string name="settings_survey_plan_cross_section_scale">Skala przekrojów (Plan)</string>
     <string name="settings_survey_elevation_cross_section_scale">Skala przekrojów (Przekrój)</string>
@@ -524,6 +524,12 @@
         <item>Domyślny systemowy</item>
         <item>Wymuś pionowy</item>
         <item>Wymuś poziomy</item>
+    </string-array>
+    <string name="settings_length_unit_title">Jednostki długości</string>
+    <string name="settings_length_unit_summary">Jednostki wyświetlania i wprowadzania odległości. Pomiary są zawsze zapisywane w metrach</string>
+    <string-array name="settings_length_unit_entries">
+        <item>Metry</item>
+        <item>Stopy</item>
     </string-array>
     <string-array name="settings_calibration_algorithm_entries">
         <item>Auto</item>

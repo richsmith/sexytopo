@@ -15,6 +15,7 @@ import java.util.Locale;
 import org.hwyl.sexytopo.R;
 import org.hwyl.sexytopo.control.preferences.GeneralPreferences;
 import org.hwyl.sexytopo.control.preferences.InputMode;
+import org.hwyl.sexytopo.control.preferences.LengthUnit;
 import org.hwyl.sexytopo.control.survey.SurveyTraversal;
 import org.hwyl.sexytopo.model.survey.Leg;
 import org.hwyl.sexytopo.model.survey.Station;
@@ -107,6 +108,8 @@ public class EditLegForm extends Form {
 
     private boolean isInitialising;
 
+    private final LengthUnit lengthUnit = GeneralPreferences.getLengthUnit();
+
     /** Constructor for editing an existing leg */
     public EditLegForm(
             Context context, Survey survey, Station fromStation, Leg legToEdit, View dialogView) {
@@ -179,6 +182,7 @@ public class EditLegForm extends Form {
         this.fromStationLayout = dialogView.findViewById(R.id.fromStationLayout);
         this.toStationLayout = dialogView.findViewById(R.id.toStationLayout);
         this.distanceLayout = dialogView.findViewById(R.id.distanceLayout);
+        this.distanceLayout.setHint(lengthUnit.label(context, R.string.manual_edit_distance));
         this.azimuthLayout = dialogView.findViewById(R.id.azimuth_standard);
         this.inclinationLayout = dialogView.findViewById(R.id.inclinationLayout);
         this.azimuthMinutesLayout = dialogView.findViewById(R.id.editAzimuthMinutesLayout);
@@ -763,8 +767,9 @@ public class EditLegForm extends Form {
         return fromStationField.getText().toString();
     }
 
+    /** The distance entered, in metres. */
     private float getDistance() {
-        return Float.parseFloat(this.distanceField.getText().toString());
+        return lengthUnit.toMetres(Float.parseFloat(this.distanceField.getText().toString()));
     }
 
     private float getInclination() {
@@ -839,7 +844,7 @@ public class EditLegForm extends Form {
      * places as the table.
      */
     public void showReadings(Leg asTaken) {
-        distanceField.setText(formatReading("%.3f", asTaken.getDistance()));
+        distanceField.setText(formatReading("%.3f", lengthUnit.fromMetres(asTaken.getDistance())));
 
         if (GeneralPreferences.isDegMinsSecsModeOn()) {
             float[] azimuthDms = Leg.decomposeToDms(asTaken.getAzimuth());

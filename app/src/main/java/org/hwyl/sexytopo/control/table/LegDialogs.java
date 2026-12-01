@@ -8,12 +8,14 @@ import android.widget.Button;
 import android.widget.TextView;
 import androidx.appcompat.app.AlertDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.textfield.TextInputLayout;
 import org.hwyl.sexytopo.R;
 import org.hwyl.sexytopo.control.SurveyManager;
 import org.hwyl.sexytopo.control.activity.SexyTopoActivity;
 import org.hwyl.sexytopo.control.activity.SurveyEditorActivity;
 import org.hwyl.sexytopo.control.components.DialogUtils;
 import org.hwyl.sexytopo.control.preferences.GeneralPreferences;
+import org.hwyl.sexytopo.control.preferences.LengthUnit;
 import org.hwyl.sexytopo.control.survey.StationNamer;
 import org.hwyl.sexytopo.control.survey.SurveyUpdater;
 import org.hwyl.sexytopo.model.survey.Leg;
@@ -74,6 +76,10 @@ public class LegDialogs {
         if (GeneralPreferences.isIncDegMinsSecsModeOn()) {
             dialogView.findViewById(R.id.inclinationLayout).setVisibility(View.GONE);
             dialogView.findViewById(R.id.inclination_dms_container).setVisibility(View.VISIBLE);
+        }
+
+        if (includeLruds) {
+            setLrudHints(activity, dialogView);
         }
 
         // Hide TO field for splays
@@ -309,6 +315,28 @@ public class LegDialogs {
                 );
     }
 
+    private static void setLrudHints(SexyTopoActivity activity, View dialogView) {
+        LengthUnit unit = GeneralPreferences.getLengthUnit();
+        setHint(
+                dialogView,
+                R.id.distanceLeftLayout,
+                unit.label(activity, R.string.manual_edit_left));
+        setHint(
+                dialogView,
+                R.id.distanceRightLayout,
+                unit.label(activity, R.string.manual_edit_right));
+        setHint(dialogView, R.id.distanceUpLayout, unit.label(activity, R.string.manual_edit_up));
+        setHint(
+                dialogView,
+                R.id.distanceDownLayout,
+                unit.label(activity, R.string.manual_edit_down));
+    }
+
+    private static void setHint(View dialogView, int layoutId, String hint) {
+        TextInputLayout layout = dialogView.findViewById(layoutId);
+        layout.setHint(hint);
+    }
+
     private static void createLrudIfPresent(
             Survey survey,
             Station station,
@@ -318,7 +346,8 @@ public class LegDialogs {
             LRUD.Mode lrudMode) {
         Float value = getFieldValue(dialog, fieldId);
         if (value != null) {
-            Leg leg = direction.createSplay(survey, station, lrudMode, value);
+            float metres = GeneralPreferences.getLengthUnit().toMetres(value);
+            Leg leg = direction.createSplay(survey, station, lrudMode, metres);
             SurveyUpdater.update(survey, leg);
         }
     }

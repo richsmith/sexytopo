@@ -6,6 +6,8 @@ import android.widget.TextView;
 import com.google.android.material.card.MaterialCardView;
 import java.util.Set;
 import org.hwyl.sexytopo.R;
+import org.hwyl.sexytopo.control.preferences.GeneralPreferences;
+import org.hwyl.sexytopo.control.preferences.LengthUnit;
 import org.hwyl.sexytopo.control.survey.SurveyStats;
 import org.hwyl.sexytopo.control.util.TextTools;
 import org.hwyl.sexytopo.model.survey.Survey;
@@ -23,18 +25,20 @@ public class StatsActivity extends SexyTopoActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        updateStats();
-        updateLinkedStats();
+        LengthUnit unit = GeneralPreferences.getLengthUnit();
+        updateLabels(unit);
+        updateStats(unit);
+        updateLinkedStats(unit);
     }
 
-    private void updateStats() {
+    private void updateStats(LengthUnit unit) {
 
         Survey survey = getSurvey();
 
         float length = SurveyStats.calcTotalLength(survey);
-        setStatsField(R.id.statsFieldLength, TextTools.formatTo2dpWithComma(length));
+        setStatsField(R.id.statsFieldLength, formatLength(unit, length));
         float heightRange = SurveyStats.calcHeightRange(survey);
-        setStatsField(R.id.statsFieldDepth, TextTools.formatTo2dpWithComma(heightRange));
+        setStatsField(R.id.statsFieldDepth, formatLength(unit, heightRange));
         int numberOfStations = SurveyStats.calcNumberStations(survey);
         setStatsField(R.id.statsFieldNumberStations, TextTools.formatWithComma(numberOfStations));
         int numberOfLegs = SurveyStats.calcNumberSubFullLegs(survey.getOrigin());
@@ -42,12 +46,12 @@ public class StatsActivity extends SexyTopoActivity {
         int numberOfSplays = SurveyStats.calcNumberSubSplays(survey.getOrigin());
         setStatsField(R.id.statsFieldNumberSplays, TextTools.formatWithComma(numberOfSplays));
         float shortestLeg = SurveyStats.calcShortestLeg(survey);
-        setStatsField(R.id.statsFieldShortestLeg, TextTools.formatTo2dpWithComma(shortestLeg));
+        setStatsField(R.id.statsFieldShortestLeg, formatLength(unit, shortestLeg));
         float longestLeg = SurveyStats.calcLongestLeg(survey);
-        setStatsField(R.id.statsFieldLongestLeg, TextTools.formatTo2dpWithComma(longestLeg));
+        setStatsField(R.id.statsFieldLongestLeg, formatLength(unit, longestLeg));
     }
 
-    private void updateLinkedStats() {
+    private void updateLinkedStats(LengthUnit unit) {
 
         Set<Survey> surveys = getSurvey().getRecursiveConnectedSurveys();
         surveys.add(getSurvey());
@@ -92,15 +96,33 @@ public class StatsActivity extends SexyTopoActivity {
         }
 
         setStatsField(R.id.statsFieldNumberLinkedSurveys, TextTools.formatWithComma(numberSurveys));
-        setStatsField(R.id.statsFieldLinkedLength, TextTools.formatTo2dpWithComma(length));
-        setStatsField(R.id.statsFieldLinkedDepth, TextTools.formatTo2dpWithComma(heightRange));
+        setStatsField(R.id.statsFieldLinkedLength, formatLength(unit, length));
+        setStatsField(R.id.statsFieldLinkedDepth, formatLength(unit, heightRange));
         setStatsField(
                 R.id.statsFieldLinkedNumberStations, TextTools.formatWithComma(numberOfStations));
         setStatsField(R.id.statsFieldLinkedNumberLegs, TextTools.formatWithComma(numberOfLegs));
         setStatsField(R.id.statsFieldLinkedNumberSplays, TextTools.formatWithComma(numberOfSplays));
-        setStatsField(
-                R.id.statsFieldLinkedShortestLeg, TextTools.formatTo2dpWithComma(shortestLeg));
-        setStatsField(R.id.statsFieldLinkedLongestLeg, TextTools.formatTo2dpWithComma(longestLeg));
+        setStatsField(R.id.statsFieldLinkedShortestLeg, formatLength(unit, shortestLeg));
+        setStatsField(R.id.statsFieldLinkedLongestLeg, formatLength(unit, longestLeg));
+    }
+
+    private void updateLabels(LengthUnit unit) {
+        setLabel(unit, R.id.statsLabelLength, R.string.stats_length);
+        setLabel(unit, R.id.statsLabelDepth, R.string.stats_vertical_range);
+        setLabel(unit, R.id.statsLabelLongestLeg, R.string.stats_longest_leg);
+        setLabel(unit, R.id.statsLabelShortestLeg, R.string.stats_shortest_leg);
+        setLabel(unit, R.id.statsLabelLinkedLength, R.string.stats_length);
+        setLabel(unit, R.id.statsLabelLinkedDepth, R.string.stats_vertical_range);
+        setLabel(unit, R.id.statsLabelLinkedLongestLeg, R.string.stats_longest_leg);
+        setLabel(unit, R.id.statsLabelLinkedShortestLeg, R.string.stats_shortest_leg);
+    }
+
+    private void setLabel(LengthUnit unit, int id, int formatStringId) {
+        setStatsField(id, unit.label(this, formatStringId));
+    }
+
+    private static String formatLength(LengthUnit unit, float metres) {
+        return TextTools.formatTo2dpWithComma(unit.fromMetres(metres));
     }
 
     private void setStatsField(int id, String text) {

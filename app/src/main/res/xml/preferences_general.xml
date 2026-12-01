@@ -18,6 +18,14 @@
         android:entryValues="@array/settings_orientation_values"
         android:defaultValue="auto"/>
 
+    <ListPreference
+        android:key="pref_length_unit"
+        android:title="@string/settings_length_unit_title"
+        android:summary="@string/settings_length_unit_summary"
+        android:entries="@array/settings_length_unit_entries"
+        android:entryValues="@array/settings_length_unit_values"
+        android:defaultValue="metres"/>
+
     <CheckBoxPreference
         android:key="pref_vibrate_on_new_station"
         android:title="@string/settings_new_station_vibration_title"

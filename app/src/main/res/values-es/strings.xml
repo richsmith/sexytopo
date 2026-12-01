@@ -255,7 +255,7 @@
     <string name="manual_add_splay_title">Añadir Radial</string>
     <string name="manual_edit_leg_title">Editar Tramo</string>
     <string name="manual_edit_splay_title">Editar Radial</string>
-    <string name="manual_edit_distance">Distancia (m)</string>
+    <string name="manual_edit_distance">Distancia (%1$s)</string>
     <string name="manual_edit_distance_error">Distancia incorrecta</string>
     <string name="manual_edit_azimuth">Azimut (&#176;)</string>
     <string name="manual_edit_azimuth_error">Azimut incorrecto</string>
@@ -265,10 +265,10 @@
     <string name="sec">Seg</string>
     <string name="manual_edit_inclination">Inclinación (&#176;)</string>
     <string name="manual_edit_inclination_error">Inclinación incorrecta</string>
-    <string name="manual_edit_left">Izquierda (m)</string>
-    <string name="manual_edit_right">Derecha (m)</string>
-    <string name="manual_edit_up">Arriba (m)</string>
-    <string name="manual_edit_down">Abajo (m)</string>
+    <string name="manual_edit_left">Izquierda (%1$s)</string>
+    <string name="manual_edit_right">Derecha (%1$s)</string>
+    <string name="manual_edit_up">Arriba (%1$s)</string>
+    <string name="manual_edit_down">Abajo (%1$s)</string>
     <string name="manual_edit_from_station">Desde estación</string>
     <string name="manual_edit_from_station_error">Estación de origen no válida</string>
     <string name="manual_edit_to_station">Hasta estación</string>
@@ -497,13 +497,13 @@
     <string name="stats_title_this_survey">Topografía Actual</string>
     <string name="stats_title_linked_surveys">Todas las Topografías Enlazadas</string>
     <string name="stats_number_linked_surveys">Número de Topografías</string>
-    <string name="stats_length">Longitud (m)</string>
-    <string name="stats_vertical_range">Rango Vertical (m)</string>
+    <string name="stats_length">Longitud (%1$s)</string>
+    <string name="stats_vertical_range">Rango Vertical (%1$s)</string>
     <string name="stats_number_stations">Número de Estaciones</string>
     <string name="stats_number_legs">Número de Tramos</string>
     <string name="stats_number_splays">Número de Radiales</string>
-    <string name="stats_longest_leg">Tramo Más Largo (m)</string>
-    <string name="stats_shortest_leg">Tramo Más Corto (m)</string>
+    <string name="stats_longest_leg">Tramo Más Largo (%1$s)</string>
+    <string name="stats_shortest_leg">Tramo Más Corto (%1$s)</string>
     <string name="settings_survey_title">Ajustes de topografía</string>
     <string name="settings_survey_plan_cross_section_scale">Escala de secciones (Planta)</string>
     <string name="settings_survey_elevation_cross_section_scale">Escala de secciones (Alzado)</string>
@@ -524,6 +524,12 @@
         <item>Predeterminado del sistema</item>
         <item>Forzar Vertical</item>
         <item>Forzar Horizontal</item>
+    </string-array>
+    <string name="settings_length_unit_title">Unidades de longitud</string>
+    <string name="settings_length_unit_summary">Unidades para mostrar e introducir distancias. Las topografías siempre se guardan en metros</string>
+    <string-array name="settings_length_unit_entries">
+        <item>Metros</item>
+        <item>Pies</item>
     </string-array>
     <string-array name="settings_calibration_algorithm_entries">
         <item>Auto</item>

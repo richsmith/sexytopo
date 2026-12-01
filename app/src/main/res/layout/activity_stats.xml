@@ -61,7 +61,7 @@
                     <LinearLayout style="@style/StatsRow">
                         <TextView
                             style="@style/StatsLabel"
-                            android:text="@string/stats_length" />
+                            android:id="@+id/statsLabelLength" />
                         <TextView
                             style="@style/StatsValue"
                             android:id="@+id/statsFieldLength" />
@@ -73,7 +73,7 @@
                     <LinearLayout style="@style/StatsRow">
                         <TextView
                             style="@style/StatsLabel"
-                            android:text="@string/stats_vertical_range" />
+                            android:id="@+id/statsLabelDepth" />
                         <TextView
                             style="@style/StatsValue"
                             android:id="@+id/statsFieldDepth" />
@@ -121,7 +121,7 @@
                     <LinearLayout style="@style/StatsRow">
                         <TextView
                             style="@style/StatsLabel"
-                            android:text="@string/stats_longest_leg" />
+                            android:id="@+id/statsLabelLongestLeg" />
                         <TextView
                             style="@style/StatsValue"
                             android:id="@+id/statsFieldLongestLeg" />
@@ -133,7 +133,7 @@
                     <LinearLayout style="@style/StatsRow">
                         <TextView
                             style="@style/StatsLabel"
-                            android:text="@string/stats_shortest_leg" />
+                            android:id="@+id/statsLabelShortestLeg" />
                         <TextView
                             style="@style/StatsValue"
                             android:id="@+id/statsFieldShortestLeg" />
@@ -182,7 +182,7 @@
                     <LinearLayout style="@style/StatsRow">
                         <TextView
                             style="@style/StatsLabel"
-                            android:text="@string/stats_length" />
+                            android:id="@+id/statsLabelLinkedLength" />
                         <TextView
                             style="@style/StatsValue"
                             android:id="@+id/statsFieldLinkedLength" />
@@ -196,7 +196,7 @@
                         android:visibility="gone">
                         <TextView
                             style="@style/StatsLabel"
-                            android:text="@string/stats_vertical_range" />
+                            android:id="@+id/statsLabelLinkedDepth" />
                         <TextView
                             style="@style/StatsValue"
                             android:id="@+id/statsFieldLinkedDepth" />
@@ -242,7 +242,7 @@
                     <LinearLayout style="@style/StatsRow">
                         <TextView
                             style="@style/StatsLabel"
-                            android:text="@string/stats_longest_leg" />
+                            android:id="@+id/statsLabelLinkedLongestLeg" />
                         <TextView
                             style="@style/StatsValue"
                             android:id="@+id/statsFieldLinkedLongestLeg" />
@@ -254,7 +254,7 @@
                     <LinearLayout style="@style/StatsRow">
                         <TextView
                             style="@style/StatsLabel"
-                            android:text="@string/stats_shortest_leg" />
+                            android:id="@+id/statsLabelLinkedShortestLeg" />
                         <TextView
                             style="@style/StatsValue"
                             android:id="@+id/statsFieldLinkedShortestLeg" />
