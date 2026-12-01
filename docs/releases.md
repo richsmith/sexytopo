@@ -1,4 +1,4 @@
-# Unreleased
+# 2026-12-01 1.16.1
 - New setting (under General) to change display from metres to feet
 
 # 2026-11-27 1.16.0
