@@ -4,6 +4,7 @@
     <dimen name="activity_vertical_margin">16dp</dimen>
     <dimen name="toolbar_button_height">40dp</dimen>
     <dimen name="picker_button_size">44dp</dimen>
+    <dimen name="sketch_side_toolbar_width">50dp</dimen>
 
     <!-- FAB spacing -->
     <dimen name="fab_margin">16dp</dimen>

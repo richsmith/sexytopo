@@ -1,3 +1,6 @@
+# Unreleased
+- Fix crash when opening or rotating the sketch screens in landscape (#362)
+
 # 2026-12-01 1.16.1
 - New setting (under General) to change display from metres to feet
 

@@ -4,6 +4,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.res.Configuration;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
@@ -19,6 +20,7 @@ import android.hardware.SensorEventListener;
 import android.hardware.SensorManager;
 import android.os.Build;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.HapticFeedbackConstants;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -702,12 +704,31 @@ public abstract class SketchActivity extends SurveyEditorActivity
         buttonPanel.removeAllViews();
 
         int buttonSize = getResources().getDimensionPixelSize(R.dimen.picker_button_size);
-        int screenWidth = getResources().getDisplayMetrics().widthPixels;
-        int maxColumns = Math.max(1, screenWidth / buttonSize);
+        int maxColumns = Math.max(1, getPickerPanelWidth() / buttonSize);
         int rows = (itemCount + maxColumns - 1) / maxColumns;
         int columns = (itemCount + rows - 1) / rows;
         buttonPanel.setColumnCount(columns);
         return buttonPanel;
+    }
+
+    /**
+     * The width the pickers have to fill. In landscape they sit between the vertical action bar and
+     * the two side toolbars, so those are taken off the screen width.
+     */
+    private int getPickerPanelWidth() {
+        int width = getResources().getDisplayMetrics().widthPixels;
+        if (getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            TypedValue actionBarSize = new TypedValue();
+            if (getTheme()
+                    .resolveAttribute(
+                            androidx.appcompat.R.attr.actionBarSize, actionBarSize, true)) {
+                width -=
+                        TypedValue.complexToDimensionPixelSize(
+                                actionBarSize.data, getResources().getDisplayMetrics());
+            }
+            width -= 2 * getResources().getDimensionPixelSize(R.dimen.sketch_side_toolbar_width);
+        }
+        return width;
     }
 
     private ImageButton createPickerButton(int viewId, Drawable drawable, String name) {

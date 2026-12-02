@@ -28,61 +28,85 @@
         android:orientation="vertical"
         android:background="@color/lightBackground">
 
-        <org.hwyl.sexytopo.control.sketch.SketchView
-            android:id="@+id/sketchView"
+        <!-- the compass sits over the sketch, as a view of its own so turning it doesn't
+             redraw the sketch -->
+        <FrameLayout
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_weight="1"/>
+            android:layout_weight="1">
 
-        <HorizontalScrollView
+            <org.hwyl.sexytopo.control.sketch.SketchView
+                android:id="@+id/sketchView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+
+            <org.hwyl.sexytopo.control.sketch.CompassView
+                android:id="@+id/compassView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:visibility="gone"/>
+
+        </FrameLayout>
+
+        <FrameLayout
             android:id="@+id/lineTypeToolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/picker_panel_background"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp"
+            android:paddingBottom="2dp"
+            android:paddingTop="4dp"
             android:visibility="gone">
-            <LinearLayout
-                android:orientation="horizontal"
+            <GridLayout
                 android:id="@+id/lineTypeToolbarButtonPanel"
-                android:weightSum="1"
-                android:background="@color/sexyTopoDarkGreen"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-            </LinearLayout>
-        </HorizontalScrollView>
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:useDefaultMargins="false" />
+        </FrameLayout>
 
-        <HorizontalScrollView
+        <FrameLayout
             android:id="@+id/areaTypeToolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/picker_panel_background"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp"
+            android:paddingBottom="2dp"
+            android:paddingTop="4dp"
             android:visibility="gone">
-            <LinearLayout
-                android:orientation="horizontal"
+            <GridLayout
                 android:id="@+id/areaTypeToolbarButtonPanel"
-                android:weightSum="1"
-                android:background="@color/sexyTopoDarkGreen"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-            </LinearLayout>
-        </HorizontalScrollView>
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:useDefaultMargins="false" />
+        </FrameLayout>
 
-        <HorizontalScrollView
+        <FrameLayout
             android:id="@+id/symbolToolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:background="@drawable/picker_panel_background"
+            android:paddingLeft="2dp"
+            android:paddingRight="2dp"
+            android:paddingBottom="2dp"
+            android:paddingTop="4dp"
             android:visibility="gone">
-            <LinearLayout
-                android:orientation="horizontal"
+            <GridLayout
                 android:id="@+id/symbolToolbarButtonPanel"
-                android:weightSum="1"
-                android:background="@color/sexyTopoDarkGreen"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content">
-            </LinearLayout>
-        </HorizontalScrollView>
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:useDefaultMargins="false" />
+        </FrameLayout>
 
     </LinearLayout>
 
     <LinearLayout
-        android:layout_width="50dp"
+        android:layout_width="@dimen/sketch_side_toolbar_width"
         android:layout_height="fill_parent"
         android:orientation="vertical"
         android:padding="1px"
@@ -210,7 +234,7 @@
 
     <LinearLayout
 
-        android:layout_width="50dp"
+        android:layout_width="@dimen/sketch_side_toolbar_width"
         android:layout_height="fill_parent"
         android:orientation="vertical"
         android:padding="0px"
