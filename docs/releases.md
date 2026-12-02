@@ -1,4 +1,4 @@
-# Unreleased
+# 2026-12-02 1.16.2
 - Fix crash when opening or rotating the sketch screens in landscape (#362)
 
 # 2026-12-01 1.16.1
