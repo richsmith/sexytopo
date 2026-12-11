@@ -12,8 +12,6 @@ public class SexyTopoPermissions {
     private static final String[] BASIC_PERMISSIONS =
             new String[] {
                 Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                Manifest.permission.ACCESS_COARSE_LOCATION,
-                Manifest.permission.ACCESS_FINE_LOCATION,
                 Manifest.permission.BLUETOOTH,
                 Manifest.permission.BLUETOOTH_ADMIN
             };
@@ -25,6 +23,12 @@ public class SexyTopoPermissions {
                     Arrays.asList(
                             Manifest.permission.BLUETOOTH_CONNECT,
                             Manifest.permission.BLUETOOTH_SCAN));
+        } else {
+            // Bluetooth discovery requires location permission on Android 11 and below
+            permissions.addAll(
+                    Arrays.asList(
+                            Manifest.permission.ACCESS_COARSE_LOCATION,
+                            Manifest.permission.ACCESS_FINE_LOCATION));
         }
 
         return permissions;
