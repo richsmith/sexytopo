@@ -15,8 +15,8 @@ android {
         applicationId "org.hwyl.sexytopo"
         minSdkVersion 23
         targetSdkVersion 36
-        versionCode 105
-        versionName "1.16.2"
+        versionCode 106
+        versionName "1.16.3"
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
 

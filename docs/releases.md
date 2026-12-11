@@ -1,3 +1,6 @@
+# 2026-12-02 1.16.3
+- Location permission is no longer requested on Android 12 and above (it was only ever needed for Bluetooth discovery on older devices)
+
 # 2026-12-02 1.16.2
 - Fix crash when opening or rotating the sketch screens in landscape (#362)
 
