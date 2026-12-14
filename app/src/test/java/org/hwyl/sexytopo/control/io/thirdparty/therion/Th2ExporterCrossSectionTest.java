@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.regex.Pattern;
 import org.hwyl.sexytopo.control.preferences.GeneralPreferences;
 import org.hwyl.sexytopo.model.geometry.Coord2D;
@@ -155,5 +156,25 @@ public class Th2ExporterCrossSectionTest {
 
         Assert.assertTrue(th2.contains("-id water1 "));
         Assert.assertTrue(th2.contains("-id " + xsScrapName + "_water1 "));
+    }
+
+    /**
+     * Therion only reads numbers with a decimal point, so a phone set to e.g. French mustn't put
+     * decimal commas in the scrap scales or the xtherion header.
+     */
+    @Test
+    public void testNumbersUseDecimalPointsInFrenchLocale() {
+        Locale originalLocale = Locale.getDefault();
+        try {
+            Locale.setDefault(Locale.FRANCE);
+            Survey survey = createWithDrawnOnCrossSection();
+            String th2 = Th2ExporterTest.export(survey, Projection2D.PLAN);
+
+            Assert.assertTrue(th2.contains("-scale [0 0 "));
+            Assert.assertFalse(
+                    "Decimal comma in:\n" + th2, Pattern.compile("\\d,\\d").matcher(th2).find());
+        } finally {
+            Locale.setDefault(originalLocale);
+        }
     }
 }

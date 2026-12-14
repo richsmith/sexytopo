@@ -188,14 +188,15 @@ public class Th2Exporter {
         // Scale parameter: [px1 py1 px2 py2 rx1 ry1 rx2 ry2 m]
         float realWorldRef = 10.0f;
         float pictureRef = realWorldRef * scale * xsScale;
+        // format "WithDot" to ensure Therion-friendly numbers in locales such as FR
         String scaleParam =
                 String.format(
                         Locale.US,
                         "[0 0 %s %s 0 0 %s %s m]",
-                        TextTools.formatTo2dp(pictureRef),
-                        TextTools.formatTo2dp(pictureRef),
-                        TextTools.formatTo2dp(realWorldRef),
-                        TextTools.formatTo2dp(realWorldRef));
+                        TextTools.formatTo2dpWithDot(pictureRef),
+                        TextTools.formatTo2dpWithDot(pictureRef),
+                        TextTools.formatTo2dpWithDot(realWorldRef),
+                        TextTools.formatTo2dpWithDot(realWorldRef));
 
         String startLine = "scrap " + name + " -projection none -scale " + scaleParam;
         String copyrightLine = SurvexTherionUtil.getCopyrightLine(survey, SurveyFormat.THERION);
@@ -253,13 +254,14 @@ public class Th2Exporter {
         // xth_me_area_adjust <Xmin> <Ymin> <Xmax> <Ymax>
         // Xmin, Ymin and Xmax, Ymax are cartesian coordinates of lower left and upper right
         // corners of drawing area
+        // format "WithDot" to ensure Therion-friendly numbers in locales such as FR
         lines.add(
                 getXviLine(
                         "xth_me_area_adjust",
-                        TextTools.formatTo2dp(outerFrame.getLeft()),
-                        TextTools.formatTo2dp(outerFrame.getBottom()),
-                        TextTools.formatTo2dp(outerFrame.getRight()),
-                        TextTools.formatTo2dp(outerFrame.getTop())));
+                        TextTools.formatTo2dpWithDot(outerFrame.getLeft()),
+                        TextTools.formatTo2dpWithDot(outerFrame.getBottom()),
+                        TextTools.formatTo2dpWithDot(outerFrame.getRight()),
+                        TextTools.formatTo2dpWithDot(outerFrame.getTop())));
 
         Station origin = survey.getOrigin();
         Coord2D originPos = space.getStationMap().get(survey.getOrigin());
