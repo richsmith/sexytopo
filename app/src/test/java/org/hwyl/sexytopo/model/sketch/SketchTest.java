@@ -1067,4 +1067,44 @@ public class SketchTest {
         Assert.assertNull(
                 sketch.findNearestVisibleDetailWithin(new Coord2D(0, 0), 1f, 60f, detail -> false));
     }
+
+    @Test
+    public void testUndoMarksSketchUnsavedAndUnautosaved() {
+        Sketch sketch = new Sketch();
+        sketch.startNewPath(new Coord2D(0, 0)).lineTo(new Coord2D(10, 0));
+        sketch.finishPath();
+        sketch.setSaved(true);
+        sketch.setAutosaved(true);
+
+        sketch.undo();
+
+        Assert.assertFalse(sketch.isSaved());
+        Assert.assertFalse(sketch.isAutosaved());
+    }
+
+    @Test
+    public void testRedoMarksSketchUnsavedAndUnautosaved() {
+        Sketch sketch = new Sketch();
+        sketch.startNewPath(new Coord2D(0, 0)).lineTo(new Coord2D(10, 0));
+        sketch.finishPath();
+        sketch.undo();
+        sketch.setSaved(true);
+        sketch.setAutosaved(true);
+
+        sketch.redo();
+
+        Assert.assertFalse(sketch.isSaved());
+        Assert.assertFalse(sketch.isAutosaved());
+    }
+
+    @Test
+    public void testUndoWithNothingToUndoLeavesSketchSaved() {
+        Sketch sketch = new Sketch();
+        sketch.setSaved(true);
+
+        sketch.undo();
+        sketch.redo();
+
+        Assert.assertTrue(sketch.isSaved());
+    }
 }

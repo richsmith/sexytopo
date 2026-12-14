@@ -620,6 +620,7 @@ public class Sketch extends Shape {
             }
 
             undoneHistory.add(toUndo);
+            setSaved(false);
         }
     }
 
@@ -640,6 +641,7 @@ public class Sketch extends Shape {
             }
 
             sketchHistory.add(toRedo);
+            setSaved(false);
         }
     }
 

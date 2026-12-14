@@ -1,5 +1,6 @@
 # Unreleased
 - Fix Therion .th2 export writing decimal commas on phones set to languages such as French, which Therion couldn't read
+- Undo and redo in the sketch now count as unsaved changes, so they are autosaved and prompt before closing
 
 # 2026-12-02 1.16.3
 - Location permission is no longer requested on Android 12 and above (it was only ever needed for Bluetooth discovery on older devices)
