@@ -254,7 +254,7 @@ public class SvgExporter extends DoubleSketchFileExporter {
      */
     public String unescapeSymbolMarkup(String text) {
         Matcher matcher = RAW_MARKUP_REGION.matcher(text);
-        StringBuilder result = new StringBuilder();
+        StringBuffer result = new StringBuffer();
         while (matcher.find()) {
             String markup = matcher.group(1).replace("&lt;", "<").replace("&gt;", ">");
             matcher.appendReplacement(result, Matcher.quoteReplacement(markup));

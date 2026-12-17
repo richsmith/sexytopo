@@ -1,6 +1,8 @@
 package org.hwyl.sexytopo.control.io.thirdparty.svg;
 
 import android.content.SharedPreferences;
+import java.io.DataInputStream;
+import java.io.InputStream;
 import java.io.StringReader;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -449,5 +451,82 @@ public class SvgExporterTest {
         Assert.assertEquals(
                 Collections.singletonList(survey.getOrigin().getName() + "-Splay0"),
                 getSplayIds(svg));
+    }
+
+    @Test
+    public void testSvgExporterDoesNotCallMatcherStringBuilderOverloads() throws Exception {
+        // Matcher.appendReplacement/appendTail(StringBuilder, ...) arrived in Java 9 and only
+        // exist on Android 14 (API 34) and later, while minSdk is 23. Robolectric runs on the
+        // desktop JDK, so it never catches this; check the compiled class instead.
+        List<String> violations = new ArrayList<>();
+        try (InputStream in = SvgExporter.class.getResourceAsStream("SvgExporter.class");
+                DataInputStream data = new DataInputStream(in)) {
+            data.readInt(); // magic
+            data.readUnsignedShort(); // minor version
+            data.readUnsignedShort(); // major version
+            int count = data.readUnsignedShort();
+            int[] tag = new int[count];
+            int[] first = new int[count];
+            int[] second = new int[count];
+            String[] text = new String[count];
+            for (int i = 1; i < count; i++) {
+                int t = data.readUnsignedByte();
+                tag[i] = t;
+                switch (t) {
+                    case 1:
+                        text[i] = data.readUTF();
+                        break;
+                    case 3:
+                    case 4:
+                    case 17:
+                    case 18:
+                        data.skipBytes(4);
+                        break;
+                    case 5:
+                    case 6:
+                        data.skipBytes(8);
+                        i++;
+                        break;
+                    case 7:
+                    case 8:
+                    case 16:
+                    case 19:
+                    case 20:
+                        first[i] = data.readUnsignedShort();
+                        break;
+                    case 9:
+                    case 10:
+                    case 11:
+                    case 12:
+                        first[i] = data.readUnsignedShort();
+                        second[i] = data.readUnsignedShort();
+                        break;
+                    case 15:
+                        data.skipBytes(3);
+                        break;
+                    default:
+                        throw new IllegalStateException("Unknown constant pool tag " + t);
+                }
+            }
+            for (int i = 1; i < count; i++) {
+                if (tag[i] != 10) {
+                    continue;
+                }
+                int classEntry = first[i];
+                int nameAndTypeEntry = second[i];
+                if (tag[classEntry] != 7 || tag[nameAndTypeEntry] != 12) {
+                    continue;
+                }
+                String className = text[first[classEntry]];
+                String descriptor = text[second[nameAndTypeEntry]];
+                if ("java/util/regex/Matcher".equals(className)
+                        && descriptor.contains("Ljava/lang/StringBuilder;")) {
+                    violations.add("Matcher." + text[first[nameAndTypeEntry]] + descriptor);
+                }
+            }
+        }
+        Assert.assertTrue(
+                "Java 9 Matcher overloads are missing before Android 14: " + violations,
+                violations.isEmpty());
     }
 }
