@@ -1,3 +1,6 @@
+# Unreleased
+- Fix SVG export failing on Android 13 and older (#365)
+
 # 2026-12-14 1.16.4
 - Fix Therion .th2 export writing decimal commas on phones set to languages such as French, which Therion couldn't read
 - Undo and redo in the sketch now count as unsaved changes, so they are autosaved and prompt before closing
